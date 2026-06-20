@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宠念记 · 沉浸式互动 AI 营销提案</title>
+<style>
+/* ============ 设计令牌 ============ */
+:root{
+  --ivory:#F7F2E9;          /* 暖米白主背景 */
+  --ivory-2:#EFE6D6;        /* 次级背景 */
+  --paper:#FBF8F1;          /* 卡片纸面 */
+  --ink:#3A2D24;            /* 深咖标题 */
+  --ink-soft:#6E5C4E;       /* 正文棕 */
+  --ink-faint:#9A8a79;      /* 弱化文字 */
+  --champagne:#C7A86B;      /* 香槟金 */
+  --champagne-soft:#E2D2AE; /* 浅香槟分割线 */
+  --candle:#D99A55;         /* 烛光橙(低饱和) */
+  --olive:#8B9078;          /* 橄榄灰绿 */
+  --shadow:0 18px 50px -20px rgba(58,45,36,.35);
+  --shadow-soft:0 10px 30px -16px rgba(58,45,36,.30);
+  --serif:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--ivory);
+  color:var(--ink-soft);
+  line-height:1.8;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+section{position:relative}
+
+/* 英文小标 */
+.eyebrow{
+  font-family:var(--sans);
+  font-size:12px;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--champagne);font-weight:600;margin-bottom:18px;
+}
+h2.module-title{
+  font-family:var(--serif);
+  font-size:clamp(26px,3.4vw,42px);
+  color:var(--ink);font-weight:600;line-height:1.35;letter-spacing:.02em;
+  margin-bottom:14px;
+}
+.module-sub{color:var(--ink-faint);font-size:15px;max-width:640px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.section-pad{padding:120px 0}
+.divider-line{width:54px;height:2px;background:var(--champagne);margin:22px 0}
+
+/* 滚动淡入 */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ 顶部导航 ============ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 40px;
+  background:rgba(247,242,233,0);
+  backdrop-filter:blur(0px);
+  transition:background .5s ease,backdrop-filter .5s ease,box-shadow .5s ease,padding .5s ease;
+}
+nav.scrolled{
+  background:rgba(247,242,233,.72);
+  backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 1px 0 rgba(199,168,107,.25);
+  padding:12px 40px;
+}
+.brand-logo{font-family:var(--serif);font-size:21px;color:var(--ink);font-weight:600;letter-spacing:.08em;transition:color .5s}
+.brand-logo small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.4em;color:var(--champagne);font-weight:600;margin-top:-2px}
+nav:not(.scrolled) .brand-logo,nav:not(.scrolled) .nav-links a{color:#F3E7CE}
+nav:not(.scrolled) .brand-logo small{color:#EAD49C}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{
+  font-size:14px;color:var(--ink-soft);text-decoration:none;position:relative;
+  transition:color .3s;padding:4px 0;
+}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:var(--champagne);transition:width .3s}
+.nav-links a:hover{color:var(--champagne)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  font-size:13px;padding:9px 22px;border-radius:30px;
+  border:1px solid var(--champagne);color:var(--ink);
+  background:rgba(255,255,255,.4);cursor:pointer;letter-spacing:.1em;
+  transition:all .35s;text-decoration:none;
+}
+.nav-cta:hover{background:var(--champagne);color:#fff}
+nav:not(.scrolled) .nav-cta{color:#3a2c16;border-color:rgba(234,212,156,.6);background:rgba(234,212,156,.85)}
+nav:not(.scrolled) .nav-cta:hover{background:#fff;color:var(--ink)}
+@media(max-width:880px){.nav-links{display:none}}
+
+/* ============ Hero 全屏背景视频封面 ============ */
+.hero{height:100vh;min-height:620px;overflow:hidden;display:flex;align-items:center;justify-content:flex-start}
+.hero-bgvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(.84) saturate(1.02)}
+.hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(100deg,rgba(18,12,7,.62) 0%,rgba(18,12,7,.3) 34%,rgba(18,12,7,0) 60%),
+  linear-gradient(to bottom,rgba(18,12,7,.28),rgba(18,12,7,0) 32%,rgba(18,12,7,.28))}
+.hero-grid{position:relative;z-index:3;width:100%;max-width:1280px;margin:0 auto;padding:0 56px;display:block}
+.hero-left{color:#F3E7CE;text-align:left;position:relative;max-width:640px}
+.hero-left::before{content:none}
+.hero-left .eyebrow{display:flex;align-items:center;gap:11px;color:#EAD49C}
+.hero-emblem{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border:1px solid rgba(234,212,156,.55);border-radius:50%}
+.hero-emblem svg{width:17px;height:17px}
+.hero-headline{position:relative}
+.title-swoosh{position:absolute;left:-14px;top:6px;width:108%;height:230px;z-index:0;opacity:.7;pointer-events:none;overflow:visible}
+.hero-title{position:relative;z-index:1;font-family:var(--serif);font-size:clamp(38px,5vw,70px);font-weight:600;letter-spacing:.05em;line-height:1.18;color:#F8EFD9;text-shadow:0 6px 38px rgba(0,0,0,.55)}
+.hero-title .hl{position:relative;white-space:nowrap}
+.hero-title .hl::after{content:"";position:absolute;left:-4px;right:-4px;bottom:.14em;height:.32em;background:linear-gradient(90deg,rgba(234,212,156,.5),rgba(234,212,156,.08));border-radius:5px;z-index:-1}
+.title-spark{color:#F0D58A;font-size:.4em;vertical-align:.9em;margin-left:6px;text-shadow:0 0 12px rgba(240,213,138,.9)}
+.hero-sub{font-size:clamp(14px,1.5vw,18px);color:#E6D7BB;margin:30px 0 36px;letter-spacing:.04em;line-height:2;padding-left:20px;border-left:2px solid rgba(234,212,156,.45)}
+.hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hero-btn{display:inline-flex;align-items:center;font-size:15px;letter-spacing:.16em;color:#3a2c16;background:linear-gradient(135deg,#EAD49C,#C99A4E);padding:15px 30px;border-radius:40px;text-decoration:none;box-shadow:0 14px 36px -12px rgba(201,154,78,.7);transition:transform .35s,box-shadow .35s,background .35s}
+.hero-btn i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1px solid currentColor;font-style:normal;font-size:13px;margin-left:12px}
+.hero-btn:hover{transform:translateY(-3px);box-shadow:0 20px 44px -12px rgba(201,154,78,.85)}
+.hero-btn.ghost{background:rgba(255,255,255,.06);color:#F3E7CE;border:1px solid rgba(243,231,206,.45);box-shadow:none}
+.hero-btn.ghost:hover{background:rgba(255,255,255,.14);box-shadow:none}
+.hero-cue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;color:#E6D7BB;font-size:11px;letter-spacing:.3em;text-align:center;text-decoration:none}
+.hero-cue span{display:block;width:1px;height:40px;background:linear-gradient(#E6D7BB,transparent);margin:10px auto 0;animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+.spark,.hero-right{display:none}
+@keyframes float{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-30px);opacity:1}}
+@media(max-width:880px){
+  .hero{align-items:center;text-align:center}
+  .hero-grid{padding:0 24px}
+  .hero-left{margin:0 auto}
+  .hero-left .eyebrow{justify-content:center}
+  .hero-sub{border-left:none;padding-left:0}
+  .hero-actions{justify-content:center}
+}
+
+/* ============ 通用卡片 ============ */
+.card{background:var(--paper);border:1px solid var(--champagne-soft);border-radius:18px;box-shadow:var(--shadow-soft)}
+
+/* ============ 点亮记忆 · 纪念卡仪式 ============ */
+.ritual{background:linear-gradient(180deg,#F1E7D6,var(--ivory))}
+.ritual-inner{max-width:860px;margin:0 auto}
+.q{margin:30px 0}
+.q-label{font-family:var(--serif);font-size:clamp(18px,2vw,22px);color:var(--ink);margin-bottom:16px}
+.q-label b{color:var(--candle);font-weight:600;margin-right:10px}
+.opts{display:flex;flex-wrap:wrap;gap:12px}
+.opt{font-size:15px;color:var(--ink-soft);padding:12px 22px;border:1px solid var(--champagne-soft);border-radius:14px;cursor:pointer;background:var(--paper);transition:all .3s}
+.opt:hover{border-color:var(--champagne)}
+.opt[aria-pressed="true"]{background:linear-gradient(135deg,#EAD49C,#C99A4E);color:#3a2c16;border-color:transparent}
+.opt:focus-visible{outline:2px solid var(--champagne);outline-offset:2px}
+.q input[type=text]{width:100%;font-family:var(--serif);font-size:18px;color:var(--ink);background:var(--paper);border:none;border-bottom:1.5px solid var(--champagne-soft);padding:14px 4px;outline:none;transition:border-color .3s}
+.q input[type=text]:focus{border-color:var(--champagne)}
+.q input::placeholder{color:var(--ink-faint)}
+.ritual-actions{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.rbtn{font-size:15px;letter-spacing:.12em;padding:14px 30px;border-radius:40px;border:none;cursor:pointer;transition:transform .3s,box-shadow .3s,background .3s}
+.rbtn.gold{color:#3a2c16;background:linear-gradient(135deg,#EAD49C,#C99A4E);box-shadow:0 14px 32px -12px rgba(201,154,78,.6)}
+.rbtn.gold:hover{transform:translateY(-3px)}
+.rbtn.ghost{color:var(--ink);background:transparent;border:1px solid rgba(169,119,46,.5)}
+.rbtn.ghost:hover{background:rgba(201,154,78,.12)}
+.rbtn:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
+.card-wrap{display:none}
+.card-wrap.show{display:block;animation:fadeUp 1s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.mcard{max-width:430px;margin:0 auto;background:linear-gradient(170deg,#FBF8F1,#F2E6CF);border-radius:18px;padding:48px 38px;text-align:center;position:relative;box-shadow:var(--shadow);border:1px solid var(--champagne-soft)}
+.mcard::before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,154,78,.4);border-radius:12px;pointer-events:none}
+.mcard .mc-brand{font-family:var(--serif);font-size:18px;color:var(--gold-deep,#A9772E);letter-spacing:.2em}
+.mcard .mc-brand small{display:block;font-size:9px;letter-spacing:.4em;color:var(--ink-faint);margin-top:3px}
+.mcard .mc-resp{font-family:var(--serif);font-size:20px;color:var(--ink);line-height:1.95;margin:26px 0;white-space:pre-line}
+.mcard .mc-user{font-size:15px;color:var(--ink-soft);font-style:italic;margin:16px 0;line-height:1.8}
+.mcard .mc-paw{font-size:22px;margin:12px 0 6px}
+.mcard .mc-slogan{font-family:var(--serif);font-size:17px;color:#A9772E;letter-spacing:.08em;margin-top:6px}
+#bloom{position:fixed;inset:0;z-index:1500;pointer-events:none;opacity:0;background:radial-gradient(50% 50% at 50% 42%,rgba(255,196,110,.32),transparent 70%);transition:opacity 1.4s ease}
+#bloom.on{opacity:1}
+/* ============ 沉浸式点灯仪式 intro ============ */
+.ritual-intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;opacity:1;transition:opacity 1.3s ease}
+.ritual-intro.is-leaving{opacity:0;pointer-events:none}
+.ritual-intro[hidden]{display:none}
+.ritual-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.38) saturate(.88);transition:filter 2.2s ease}
+.ritual-intro.is-lit .ritual-video{filter:brightness(.64) saturate(1.02)}
+.ritual-fallback{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 42%,#2a2014,#140d07 80%)}
+.ritual-mask{position:absolute;inset:0;background:
+  radial-gradient(55% 55% at 50% 46%,rgba(20,14,8,.28),rgba(14,9,5,.82) 82%),
+  linear-gradient(to bottom,rgba(14,9,5,.55),rgba(14,9,5,.2) 40%,rgba(14,9,5,.7));
+  transition:opacity 2.2s ease}
+.ritual-intro.is-lit .ritual-mask{opacity:.62}
+.ritual-content{position:relative;z-index:3;color:#F3E7CE;max-width:640px;padding:0 26px}
+.ritual-candle{position:relative;display:inline-block;margin:0 auto 24px;height:132px}
+.ritual-candle-img{height:132px;width:auto;display:block;filter:brightness(.5) saturate(.72) drop-shadow(0 6px 14px rgba(0,0,0,.35));transition:filter 1.9s ease}
+.ritual-intro.is-lit .ritual-candle-img{filter:brightness(1.02) saturate(1) drop-shadow(0 0 28px rgba(255,182,92,.55))}
+.ritual-flame{position:absolute;top:-8px;left:50%;transform:translateX(-50%) scale(.3);transform-origin:50% 100%;width:20px;height:40px;border-radius:50% 50% 46% 46%/64% 64% 38% 38%;background:radial-gradient(circle at 50% 78%,#fff7da 8%,#ffd36b 38%,#f5993c 72%,rgba(245,150,60,0) 100%);opacity:0;filter:blur(.4px);transition:opacity 1.2s ease,transform 1.2s ease;z-index:2}
+.ritual-flame::before{content:"";position:absolute;left:50%;bottom:3px;transform:translateX(-50%);width:9px;height:19px;border-radius:50% 50% 46% 46%/64% 64% 40% 40%;background:radial-gradient(circle at 50% 75%,#fffef4,#fff0c2 55%,rgba(255,240,194,0))}
+.ritual-flame::after{content:"";position:absolute;left:50%;top:42%;transform:translateX(-50%);width:78px;height:78px;border-radius:50%;background:radial-gradient(circle,rgba(255,186,96,.5),rgba(255,186,96,0) 64%);z-index:-1}
+.ritual-intro.is-lit .ritual-flame{opacity:1;transform:translateX(-50%) scale(1);animation:flameDance 1.5s ease-in-out infinite}
+.ritual-intro.is-lit .ritual-flame::after{animation:glowPulse 2.4s ease-in-out infinite}
+@keyframes flameDance{0%,100%{transform:translateX(-50%) scale(1) skewX(-3deg) rotate(-1deg)}25%{transform:translateX(-51%) scale(1.03,1.08) skewX(2deg)}50%{transform:translateX(-50%) scale(1.05,1.14) skewX(3deg) rotate(1deg)}75%{transform:translateX(-49%) scale(1.02,1.07) skewX(-1deg)}}
+@keyframes glowPulse{0%,100%{opacity:.5;transform:translateX(-50%) scale(1)}50%{opacity:.9;transform:translateX(-50%) scale(1.14)}}
+@keyframes rflick{0%,100%{transform:translateX(-50%) scale(1) skewX(-2deg)}50%{transform:translateX(-50%) scale(1.05,1.12) skewX(3deg)}}
+.ritual-brand{font-family:var(--serif);font-size:clamp(34px,4.6vw,52px);font-weight:600;letter-spacing:.22em;color:#F4E9CF;margin:8px 0 2px;text-shadow:0 4px 26px rgba(0,0,0,.5)}
+.ritual-kicker{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:#E3C892}
+.ritual-title{font-family:var(--serif);font-size:clamp(28px,4.4vw,50px);font-weight:600;line-height:1.55;color:#F8EFD9;margin:18px 0 34px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.ritual-button{font-size:15px;letter-spacing:.22em;color:#3a2c16;background:linear-gradient(135deg,#E6CD93,#C29A52);border:none;border-radius:40px;padding:15px 42px;cursor:pointer;box-shadow:0 12px 32px -12px rgba(201,154,78,.6);transition:transform .4s,opacity .6s;animation:breathe 3.4s ease-in-out infinite}
+.ritual-button:hover{transform:translateY(-2px)}
+.ritual-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes breathe{0%,100%{box-shadow:0 12px 32px -12px rgba(201,154,78,.5)}50%{box-shadow:0 14px 40px -10px rgba(201,154,78,.8)}}
+.ritual-intro.is-lit .ritual-button{opacity:0;pointer-events:none;animation:none}
+.ritual-final-text{font-family:var(--serif);font-size:clamp(18px,2.2vw,26px);letter-spacing:.1em;color:#F0DBA8;margin-top:30px;opacity:0;transform:translateY(8px);transition:opacity 1.6s ease 1.4s,transform 1.6s ease 1.4s;min-height:1.2em}
+.ritual-intro.is-lit .ritual-final-text{opacity:1;transform:none}
+/* 香气轨迹 */
+.ritual-scent{position:absolute;left:50%;bottom:46%;width:3px;height:150px;border-radius:3px;background:linear-gradient(to top,rgba(232,205,150,.55),rgba(232,205,150,0));filter:blur(3px);transform-origin:bottom center;opacity:0;z-index:2;pointer-events:none}
+.scent-2{transform:translateX(18px)}
+.ritual-intro.is-lit .scent-1{animation:scent 5s ease 1s infinite}
+.ritual-intro.is-lit .scent-2{animation:scent 5.6s ease 1.8s infinite}
+@keyframes scent{0%{opacity:0;transform:translateY(0) scaleY(.5) translateX(0)}25%{opacity:.65}100%{opacity:0;transform:translateY(-90px) scaleY(1.3) translateX(14px)}}
+/* 爪印微光 */
+.ritual-paw{position:absolute;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,rgba(240,215,150,.5),rgba(240,215,150,0) 70%);opacity:0;z-index:2;pointer-events:none;transition:opacity 1.4s ease}
+.ritual-paw::before,.ritual-paw::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(240,215,150,.5);top:-4px}
+.ritual-paw::before{left:1px}.ritual-paw::after{right:1px}
+.paw-1{left:42%;bottom:40%}.paw-2{left:58%;bottom:44%}.paw-3{left:48%;bottom:34%}.paw-4{left:62%;bottom:36%}
+.ritual-intro.is-lit .paw-1{opacity:.5;transition-delay:1.4s}
+.ritual-intro.is-lit .paw-2{opacity:.4;transition-delay:1.9s}
+.ritual-intro.is-lit .paw-3{opacity:.45;transition-delay:2.3s}
+.ritual-intro.is-lit .paw-4{opacity:.35;transition-delay:2.7s}
+/* 重新点灯 */
+.reopen-ritual{position:fixed;right:22px;bottom:132px;z-index:1200;width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,154,78,.5);background:rgba(251,248,241,.85);backdrop-filter:blur(6px);color:#A9772E;font-size:20px;cursor:pointer;box-shadow:0 8px 20px -8px rgba(120,90,50,.5);transition:transform .3s}
+.reopen-ritual:hover{transform:scale(1.08)}
+.reopen-ritual:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
+@media(max-width:600px){.reopen-ritual{right:16px;bottom:120px;width:42px;height:42px}}
+
+/* ============ 拾起回忆 互动场景 ============ */
+.pickup{background:linear-gradient(180deg,var(--ivory),#F1E7D6)}
+.pickup-grid{display:grid;grid-template-columns:.84fr 1.16fr;gap:48px;align-items:center}
+.pickup-scene{position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:1256/720}
+.pickup-scene img{width:100%;height:100%;object-fit:cover;filter:brightness(.86) saturate(.96)}
+.pickup-scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(20,14,8,.26),rgba(20,14,8,.04) 45%,rgba(20,14,8,.32))}
+.hot{position:absolute;width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,236,190,.9);background:rgba(255,200,120,.22);cursor:pointer;transform:translate(-50%,-50%);transition:transform .3s,background .3s,border-color .3s;z-index:2}
+.hot::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#FFE6A8;box-shadow:0 0 12px 3px rgba(255,196,110,.85);animation:hotpulse 2.4s ease-in-out infinite}
+@keyframes hotpulse{0%,100%{opacity:.45;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+.hot:hover{transform:translate(-50%,-50%) scale(1.16)}
+.hot.got{border-color:rgba(201,154,78,.6);background:rgba(201,154,78,.18)}
+.hot.got::before{animation:none;opacity:.5;background:var(--champagne);box-shadow:none}
+.hot:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pickup-count{font-size:13px;letter-spacing:.16em;color:var(--champagne);margin:18px 0 10px}
+.pickup-memory{min-height:120px;font-family:var(--serif);font-size:clamp(19px,2.1vw,25px);color:var(--ink);line-height:1.9;border-left:2px solid var(--champagne);padding-left:22px;opacity:.55;transition:opacity .5s}
+.pickup-memory.show{opacity:1}
+.pickup-next{margin-top:26px;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s;pointer-events:none}
+.pickup-next.show{opacity:1;transform:none;pointer-events:auto}
+a.rbtn{text-decoration:none;display:inline-flex;align-items:center}
+@media(max-width:820px){.pickup-grid{grid-template-columns:1fr;gap:26px}}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important}
+  .ritual-flame{opacity:.9;transform:translateX(-50%) scale(1)}
+  .hot::before{opacity:.8}
+}
+
+/* ====== M2 品牌故事 ====== */
+.brand-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.brand-visual{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.brand-visual img{width:100%;transition:transform 1.2s ease}
+.brand-visual:hover img{transform:scale(1.05)}
+.brand-lead{font-family:var(--serif);font-size:20px;color:var(--ink);line-height:1.9;margin:18px 0 30px}
+.info-blocks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.info-block{padding:20px 22px;background:var(--paper);border:1px solid var(--champagne-soft);border-radius:14px;transition:transform .35s,box-shadow .35s;cursor:default}
+.info-block:hover{transform:translateY(-6px);box-shadow:var(--shadow-soft)}
+.info-block .k{font-size:12px;letter-spacing:.2em;color:var(--champagne);margin-bottom:6px}
+.info-block .v{color:var(--ink);font-size:15px}
+.info-block.clickable{cursor:pointer}
+.info-block.clickable .v::after{content:" ＋";color:var(--candle)}
+.info-block.open .v::after{content:" －"}
+.box-parts{grid-column:1/-1;display:none;gap:12px;flex-wrap:wrap;padding-top:6px}
+.box-parts.show{display:flex}
+.part-chip{flex:1;min-width:120px;text-align:center;padding:16px 10px;border-radius:12px;background:linear-gradient(160deg,#F4EAD6,#FBF8F1);border:1px solid var(--champagne-soft);color:var(--ink);font-size:14px}
+.part-chip span{display:block;font-size:11px;color:var(--ink-faint);letter-spacing:.15em;margin-top:4px}
+@media(max-width:820px){.brand-grid{grid-template-columns:1fr;gap:34px}}
+
+/* ====== M2.5 目标人群 ====== */
+.audience{background:linear-gradient(180deg,var(--ivory),#F1E9DA)}
+.aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.aud-card{position:relative;padding:38px 30px 32px;border-radius:18px;background:var(--paper);border:1px solid var(--champagne-soft);box-shadow:var(--shadow-soft);transition:transform .4s,box-shadow .4s;overflow:hidden}
+.aud-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--champagne),transparent)}
+.aud-card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.aud-num{font-family:var(--serif);font-size:42px;color:var(--champagne-soft);line-height:1}
+.aud-role{font-size:12px;letter-spacing:.16em;color:var(--champagne);margin:8px 0 10px}
+.aud-card h3{font-family:var(--serif);font-size:22px;color:var(--ink);margin-bottom:12px;font-weight:600}
+.aud-card p{font-size:14px;color:var(--ink-soft);margin-bottom:18px}
+.aud-tags{display:flex;flex-wrap:wrap;gap:8px}
+.aud-tags span{font-size:12px;padding:5px 12px;border-radius:18px;background:var(--ivory-2);color:var(--ink-soft)}
+@media(max-width:820px){.aud-grid{grid-template-columns:1fr}}
+
+/* ====== M3 情绪洞察 ====== */
+.emotion{background:linear-gradient(180deg,var(--ivory),#F1E9DA);overflow:hidden}
+.emotion-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.emotion-lead{font-family:var(--serif);font-size:19px;color:var(--ink);line-height:2}
+.bubbles{display:flex;flex-wrap:wrap;gap:14px}
+.bubble{
+  padding:13px 26px;border-radius:40px;background:var(--paper);
+  border:1px solid var(--champagne-soft);color:var(--ink-soft);cursor:pointer;
+  font-size:15px;transition:all .35s;user-select:none;
+}
+.bubble:hover{transform:translateY(-3px)}
+.bubble.active{background:linear-gradient(135deg,#E7D3A6,#C7A86B);color:#fff;border-color:transparent;box-shadow:var(--shadow-soft)}
+.monologue{
+  margin-top:30px;min-height:96px;padding:28px 32px;border-left:3px solid var(--champagne);
+  background:rgba(251,248,241,.7);border-radius:0 14px 14px 0;
+  font-family:var(--serif);font-size:19px;color:var(--ink);line-height:1.9;
+  opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;
+}
+.monologue.show{opacity:1;transform:none}
+.floatdot{position:absolute;width:8px;height:8px;border-radius:50%;background:rgba(199,168,107,.5);animation:float 11s ease-in-out infinite}
+@media(max-width:820px){.emotion-grid{grid-template-columns:1fr;gap:30px}}
+
+/* ====== M4 场景选择器 ====== */
+.scenes-pick{display:flex;gap:20px;justify-content:center;margin-bottom:46px;flex-wrap:wrap}
+.scene-card{
+  flex:1;min-width:210px;max-width:300px;padding:32px 26px;border-radius:18px;cursor:pointer;
+  background:var(--paper);border:1px solid var(--champagne-soft);
+  transition:all .45s cubic-bezier(.4,0,.2,1);opacity:.6;transform:scale(.96);
+}
+.scene-card .en{font-size:12px;letter-spacing:.25em;color:var(--champagne);text-transform:uppercase}
+.scene-card h3{font-family:var(--serif);font-size:22px;color:var(--ink);margin:10px 0 12px;font-weight:600}
+.scene-card p{font-size:14px;color:var(--ink-faint)}
+.scene-card.active{opacity:1;transform:scale(1.04);box-shadow:var(--shadow);border-color:var(--champagne)}
+.scene-detail{
+  display:grid;grid-template-columns:.85fr 1fr;gap:46px;align-items:center;
+  background:var(--paper);border:1px solid var(--champagne-soft);border-radius:22px;padding:38px;box-shadow:var(--shadow-soft);
+}
+.scene-detail img{width:100%;border-radius:16px;box-shadow:var(--shadow-soft)}
+.sd-fade{opacity:0;transition:opacity .5s}
+.sd-fade.show{opacity:1}
+.scene-detail h3{font-family:var(--serif);font-size:26px;color:var(--ink);margin-bottom:8px}
+.sd-row{margin:16px 0}
+.sd-label{font-size:12px;letter-spacing:.2em;color:var(--champagne);margin-bottom:6px}
+.sd-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sd-tag{font-size:13px;padding:5px 14px;border-radius:20px;background:var(--ivory-2);color:var(--ink-soft)}
+.sd-xhs{font-family:var(--serif);font-size:18px;color:var(--ink);line-height:1.7}
+@media(max-width:820px){.scene-detail{grid-template-columns:1fr;gap:24px;padding:24px}}
+
+/* ====== M5 AI 流程时间轴 ====== */
+.workflow{background:linear-gradient(180deg,#F1E9DA,var(--ivory))}
+.timeline{max-width:760px;margin:0 auto;position:relative}
+.timeline::before{content:"";position:absolute;left:30px;top:10px;bottom:10px;width:1px;background:var(--champagne-soft)}
+.flow-node{position:relative;padding:0 0 8px 76px;margin-bottom:14px}
+.flow-node .dot{position:absolute;left:18px;top:6px;width:26px;height:26px;border-radius:50%;background:var(--paper);border:2px solid var(--champagne);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--champagne);font-weight:700;z-index:2}
+.flow-head{cursor:pointer;padding:18px 24px;border-radius:14px;background:var(--paper);border:1px solid var(--champagne-soft);transition:all .35s;display:flex;align-items:baseline;gap:14px}
+.flow-head:hover{box-shadow:var(--shadow-soft);transform:translateX(4px)}
+.flow-head .en{font-size:13px;letter-spacing:.22em;color:var(--champagne);text-transform:uppercase;min-width:96px}
+.flow-head .cn{font-family:var(--serif);font-size:18px;color:var(--ink);font-weight:600}
+.flow-head .desc{font-size:13px;color:var(--ink-faint);margin-left:auto}
+.flow-body{max-height:0;overflow:hidden;transition:max-height .5s ease,padding .5s ease;padding:0 24px}
+.flow-node.open .flow-body{max-height:280px;padding:18px 24px 6px}
+.flow-node.open .flow-head{background:linear-gradient(160deg,#F4EAD6,#FBF8F1);border-color:var(--champagne)}
+.io-row{display:flex;gap:18px;margin-bottom:10px;font-size:14px}
+.io-tag{flex-shrink:0;width:74px;font-size:12px;color:var(--champagne);letter-spacing:.12em;padding-top:2px}
+.io-row p{color:var(--ink-soft)}
+@media(max-width:680px){.flow-head{flex-wrap:wrap;gap:6px}.flow-head .desc{margin-left:0;flex-basis:100%}}
+
+/* ====== M5.5 场景评估 ====== */
+.eval{background:var(--ivory)}
+.eval-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
+.ev-card{position:relative;padding:22px;border-radius:16px;background:var(--paper);border:1px solid var(--champagne-soft);transition:transform .35s,box-shadow .35s}
+.ev-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-soft)}
+.ev-card.core{border-color:var(--champagne);box-shadow:inset 0 0 0 1px var(--champagne)}
+.ev-star{position:absolute;top:14px;right:14px;font-size:10px;letter-spacing:.1em;color:#fff;background:linear-gradient(135deg,#E7D3A6,#C7A86B);padding:3px 9px;border-radius:20px}
+.ev-cat{font-size:11px;letter-spacing:.14em;color:var(--champagne)}
+.ev-card h4{font-family:var(--serif);font-size:18px;color:var(--ink);margin:4px 0 6px}
+.ev-d{font-size:12.5px;color:var(--ink-faint);min-height:52px;margin-bottom:14px;line-height:1.7}
+.ev-dim{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12px;color:var(--ink-soft)}
+.ev-dim .lab{width:62px;flex-shrink:0}
+.ev-bar{flex:1;display:flex;gap:3px}
+.ev-seg{height:6px;flex:1;border-radius:3px;background:var(--ivory-2)}
+.ev-seg.on{background:var(--champagne)}
+.ev-seg.on.mid{background:var(--candle)}
+.ev-val{width:16px;text-align:right;color:var(--ink);font-weight:600}
+.eval-insights{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.eval-ins{padding:24px 22px;border-radius:16px;background:linear-gradient(160deg,#F4EAD6,#FBF8F1);border:1px solid var(--champagne-soft)}
+.eval-ins .ic{font-size:22px}
+.eval-ins h5{font-family:var(--serif);font-size:16px;color:var(--ink);margin:8px 0}
+.eval-ins p{font-size:13px;color:var(--ink-soft);line-height:1.7}
+@media(max-width:820px){.eval-insights{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.eval-insights{grid-template-columns:1fr}}
+/* 评估图表 */
+.eval-charts{margin-top:46px;background:var(--paper);border:1px solid var(--champagne-soft);border-radius:20px;padding:38px 34px;box-shadow:var(--shadow-soft)}
+.chart-head{text-align:center;margin-bottom:6px}
+.chart-head h3{font-family:var(--serif);font-size:22px;color:var(--ink)}
+.chart-legend{display:flex;gap:20px;justify-content:center;margin:14px 0 26px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)}
+.chart-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.charts-2col{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.chart-box{width:100%}
+.chart-box svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-cap{text-align:center;font-size:12px;letter-spacing:.16em;color:var(--champagne);margin-top:8px}
+@media(max-width:820px){.charts-2col{grid-template-columns:1fr;gap:40px}}
+
+/* ====== M6 内容矩阵 ====== */
+.matrix-grid{display:grid;grid-template-columns:1fr .9fr;gap:54px;align-items:center}
+.tabs{display:flex;gap:10px;margin-bottom:26px}
+.tab{padding:11px 22px;border-radius:30px;cursor:pointer;font-size:14px;border:1px solid var(--champagne-soft);background:var(--paper);color:var(--ink-soft);transition:all .35s}
+.tab.active{background:linear-gradient(135deg,#E7D3A6,#C7A86B);color:#fff;border-color:transparent}
+.matrix-title{font-family:var(--serif);font-size:23px;color:var(--ink);line-height:1.5;margin-bottom:16px;min-height:70px}
+.matrix-body{font-size:15px;color:var(--ink-soft);margin-bottom:18px;min-height:120px}
+.matrix-tags{display:flex;flex-wrap:wrap;gap:8px}
+.matrix-tags span{font-size:13px;color:var(--candle)}
+.m-fade{transition:opacity .4s}
+.m-fade.out{opacity:0}
+/* 小红书卡片 */
+.xhs-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);max-width:330px;margin:0 auto;border:1px solid #eee}
+.xhs-card img{width:100%;display:block}
+.xhs-meta{padding:14px 16px}
+.xhs-meta .t{font-size:14px;color:#222;font-weight:600;line-height:1.5;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.xhs-foot{display:flex;align-items:center;gap:6px;font-size:12px;color:#888}
+.xhs-foot .ava{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#E7D3A6,#C7A86B)}
+.xhs-foot .like{margin-left:auto;display:flex;align-items:center;gap:4px}
+.heart{color:#ff6b81}
+@media(max-width:820px){.matrix-grid{grid-template-columns:1fr;gap:34px}}
+
+/* ====== M7 Gallery 弧形展墙 ====== */
+.gallery-sec{background:linear-gradient(180deg,var(--ivory),#2A2018);padding-bottom:140px}
+.gallery-sec .module-title,.gallery-sec .module-sub{ }
+.stage{position:relative;height:520px;perspective:1600px;margin-top:30px}
+.coverflow{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.cf-item{
+  position:absolute;top:50%;left:50%;width:300px;height:420px;margin:-210px 0 0 -150px;
+  border-radius:14px;overflow:hidden;cursor:pointer;
+  box-shadow:0 30px 60px -25px rgba(0,0,0,.6);
+  transition:transform .6s cubic-bezier(.3,0,.2,1),opacity .6s,filter .6s;
+  background:#222;
+}
+.cf-item img{width:100%;height:100%;object-fit:cover}
+.cf-cap{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(20,14,9,.88));color:#F3E9D6;opacity:0;transition:opacity .4s}
+.cf-cap h4{font-family:var(--serif);font-size:18px;margin-bottom:4px}
+.cf-cap .kw{font-size:12px;color:#D9BE84;letter-spacing:.08em}
+.cf-item.center .cf-cap{opacity:1}
+.cf-item.center:hover{transform:translateX(0) scale(1.06) !important}
+.cf-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:20;width:50px;height:50px;border-radius:50%;border:1px solid rgba(217,190,132,.5);background:rgba(40,28,20,.4);color:#E7D3A6;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;backdrop-filter:blur(4px)}
+.cf-arrow:hover{background:var(--champagne);color:#2A2018;border-color:var(--champagne)}
+.cf-arrow.prev{left:2%}
+.cf-arrow.next{right:2%}
+.cf-dots{display:flex;gap:10px;justify-content:center;margin-top:36px}
+.cf-dot{width:9px;height:9px;border-radius:50%;background:rgba(217,190,132,.35);cursor:pointer;transition:all .3s}
+.cf-dot.active{background:var(--champagne);transform:scale(1.3)}
+.gallery-sec .eyebrow{color:var(--champagne)}
+/* Gallery 灯箱 */
+.lightbox{position:fixed;inset:0;z-index:2000;background:rgba(24,16,10,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:40px;opacity:0;transition:opacity .4s}
+.lightbox.show{display:flex;opacity:1}
+.lb-inner{display:grid;grid-template-columns:auto 360px;gap:0;max-width:980px;width:100%;background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.6);max-height:88vh}
+.lb-inner img{height:88vh;max-height:560px;width:auto;object-fit:contain;background:#1c130c}
+.lb-info{padding:42px 38px;overflow-y:auto}
+.lb-info .eyebrow{color:var(--champagne);margin-bottom:10px}
+.lb-info h3{font-family:var(--serif);font-size:28px;color:var(--ink);margin-bottom:18px}
+.lb-row{margin-bottom:20px}
+.lb-row .lab{font-size:12px;letter-spacing:.18em;color:var(--champagne);margin-bottom:7px}
+.lb-row .val{color:var(--ink-soft);font-size:15px}
+.lb-tags{display:flex;flex-wrap:wrap;gap:8px}
+.lb-tags span{font-size:13px;padding:5px 13px;border-radius:18px;background:var(--ivory-2);color:var(--ink)}
+.lb-close{position:absolute;top:24px;right:30px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,233,214,.4);background:rgba(0,0,0,.3);color:#F3E9D6;font-size:22px;cursor:pointer;z-index:5}
+.lb-close:hover{background:var(--champagne);color:#2A2018;border-color:var(--champagne)}
+@media(max-width:760px){.lb-inner{grid-template-columns:1fr;max-height:90vh;overflow-y:auto}.lb-inner img{height:auto;max-height:46vh;width:100%}}
+
+/* ====== M8 分镜 ====== */
+.boards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.board{padding:30px 26px;border-radius:18px;background:var(--paper);border:1px solid var(--champagne-soft);cursor:pointer;transition:all .4s}
+.board:hover{transform:translateY(-6px);box-shadow:var(--shadow-soft)}
+.board .num{font-family:var(--serif);font-size:40px;color:var(--champagne-soft);line-height:1}
+.board h3{font-family:var(--serif);font-size:20px;color:var(--ink);margin:8px 0 12px}
+.board .scene{font-size:14px;color:var(--ink-soft);margin-bottom:14px}
+.board-detail{max-height:0;overflow:hidden;transition:max-height .5s ease;font-size:13px;color:var(--ink-faint)}
+.board.open .board-detail{max-height:240px;margin-top:8px;padding-top:14px;border-top:1px dashed var(--champagne-soft)}
+.board .bd-row{margin-bottom:8px}
+.board .bd-row b{color:var(--champagne);font-weight:600;letter-spacing:.05em}
+@media(max-width:820px){.boards{grid-template-columns:1fr}}
+
+/* ====== M9 总结 ====== */
+.summary{background:linear-gradient(180deg,var(--ivory),#EFE6D6)}
+.strat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:60px}
+.strat{padding:36px 30px;border-radius:18px;background:var(--paper);border:1px solid var(--champagne-soft);box-shadow:var(--shadow-soft);transition:transform .4s}
+.strat:hover{transform:translateY(-8px)}
+.strat .en{font-size:12px;letter-spacing:.25em;color:var(--champagne);text-transform:uppercase}
+.strat h3{font-family:var(--serif);font-size:22px;color:var(--ink);margin:10px 0 14px}
+.strat p{font-size:14px;color:var(--ink-soft)}
+.conclusion{text-align:center;max-width:760px;margin:0 auto}
+.conclusion .big{font-family:var(--serif);font-size:clamp(24px,3.4vw,38px);color:var(--ink);line-height:1.6;margin-bottom:40px}
+.slogan{font-family:var(--serif);font-size:clamp(28px,4.6vw,54px);color:var(--ink);letter-spacing:.08em;margin:48px 0;font-weight:600}
+.back-top{display:inline-block;font-size:14px;letter-spacing:.18em;color:var(--ink);border:1px solid var(--champagne);padding:13px 38px;border-radius:40px;text-decoration:none;transition:all .35s}
+.back-top:hover{background:var(--champagne);color:#fff}
+@media(max-width:820px){.strat-grid{grid-template-columns:1fr}}
+footer{padding:40px;text-align:center;background:#2A2018;color:#9C8A76;font-size:13px;letter-spacing:.12em}
+footer b{color:#D9BE84;font-weight:500}
+
+/* ====== 小狗(kubi)滚动进度条 ====== */
+#dogProgress{position:fixed;left:0;right:0;bottom:0;z-index:1500;height:62px;pointer-events:none}
+.dp-track{position:absolute;left:0;right:0;bottom:10px;height:3px;background:rgba(199,168,107,.22)}
+.dp-fill{position:absolute;left:0;bottom:0;height:100%;width:0;background:linear-gradient(90deg,var(--champagne),var(--candle));border-radius:0 3px 3px 0;box-shadow:0 0 8px rgba(217,154,85,.5)}
+.dp-dog{position:absolute;bottom:8px;left:0;transform:translateX(-50%) scaleX(-1);transition:left .12s linear;filter:drop-shadow(0 2px 4px rgba(58,45,36,.32))}
+.dp-dog.back{transform:translateX(-50%) scaleX(1)}
+.kubi-run,.kubi-stand{image-rendering:pixelated}
+.kubi-stand{height:var(--kubi-h,46px);width:auto;display:block}
+.kubi-run{display:none;height:var(--kubi-h,46px);width:calc(var(--kubi-h,46px)*1.4156);background-image:url("assets/kubi-run.png");background-repeat:no-repeat;background-size:calc(var(--kubi-h,46px)*8.4936) var(--kubi-h,46px)}
+.dp-dog.walk .kubi-stand,.dp-dog.always .kubi-stand{display:none}
+.dp-dog.walk .kubi-run,.dp-dog.always .kubi-run{display:block;animation:kubirun var(--kubi-speed,.56s) steps(6) infinite}
+@keyframes kubirun{from{background-position-x:0}to{background-position-x:calc(var(--kubi-h,46px)*-8.4936)}}
+@media(max-width:600px){#dogProgress{--kubi-h:38px}}
+
+/* ====== 修改面板 ====== */
+#editToggle{position:fixed;right:22px;bottom:72px;z-index:3000;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,#E7D3A6,#C7A86B);color:#3A2D24;font-size:22px;box-shadow:0 10px 26px -8px rgba(199,168,107,.7);transition:transform .3s}
+#editToggle:hover{transform:scale(1.08) rotate(8deg)}
+#editPanel{position:fixed;top:0;right:0;height:100vh;width:320px;z-index:3001;background:rgba(251,248,241,.96);backdrop-filter:blur(14px);box-shadow:-12px 0 40px -16px rgba(58,45,36,.4);transform:translateX(105%);transition:transform .45s cubic-bezier(.4,0,.2,1);overflow-y:auto;border-left:1px solid var(--champagne-soft)}
+#editPanel.open{transform:none}
+.ep-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px 14px;border-bottom:1px solid var(--champagne-soft)}
+.ep-head h4{font-family:var(--serif);font-size:18px;color:var(--ink)}
+.ep-close{border:none;background:none;font-size:24px;color:var(--ink-faint);cursor:pointer;line-height:1}
+.ep-body{padding:8px 24px 40px}
+.ep-group{padding:18px 0;border-bottom:1px solid rgba(226,210,174,.5)}
+.ep-group h5{font-size:12px;letter-spacing:.18em;color:var(--champagne);text-transform:uppercase;margin-bottom:14px}
+.ep-color{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:14px;color:var(--ink-soft)}
+.ep-color input[type=color]{width:40px;height:28px;border:1px solid var(--champagne-soft);border-radius:8px;background:none;cursor:pointer;padding:2px}
+.ep-swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ep-swatch{width:30px;height:30px;border-radius:8px;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px var(--champagne-soft)}
+.ep-swatch:hover{transform:scale(1.1)}
+.ep-toggle{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink);cursor:pointer;user-select:none}
+.ep-switch{width:42px;height:24px;border-radius:14px;background:var(--champagne-soft);position:relative;transition:background .3s;flex-shrink:0}
+.ep-switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .3s}
+.ep-toggle.on .ep-switch{background:var(--champagne)}
+.ep-toggle.on .ep-switch::after{left:21px}
+.ep-hint{font-size:12px;color:var(--ink-faint);margin-top:10px;line-height:1.6}
+.ep-btn{display:block;width:100%;padding:12px;margin-top:10px;border-radius:10px;border:1px solid var(--champagne);background:var(--paper);color:var(--ink);font-size:14px;cursor:pointer;transition:all .3s}
+.ep-btn:hover{background:var(--champagne);color:#fff}
+.ep-btn.primary{background:linear-gradient(135deg,#E7D3A6,#C7A86B);border-color:transparent;color:#3A2D24}
+.ep-btn.primary:hover{filter:brightness(1.05)}
+.editing [contenteditable=true]{outline:1.5px dashed var(--candle);outline-offset:3px;border-radius:3px;cursor:text;transition:background .2s}
+.editing [contenteditable=true]:hover{background:rgba(217,154,85,.08)}
+.editing [contenteditable=true]:focus{outline-style:solid;background:rgba(217,154,85,.06)}
+@media(max-width:520px){#editPanel{width:88vw}}
+</style>
+<style id="user-overrides"></style>
+</head>
+<body>
+<!-- 沉浸式点灯仪式 -->
+<div id="ritualIntro" class="ritual-intro">
+  <video class="ritual-video" autoplay muted loop playsinline aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+  <div class="ritual-fallback" aria-hidden="true"></div>
+  <div class="ritual-mask"></div>
+  <div class="ritual-scent scent-1" aria-hidden="true"></div>
+  <div class="ritual-scent scent-2" aria-hidden="true"></div>
+  <div class="ritual-paw paw-1" aria-hidden="true"></div>
+  <div class="ritual-paw paw-2" aria-hidden="true"></div>
+  <div class="ritual-paw paw-3" aria-hidden="true"></div>
+  <div class="ritual-paw paw-4" aria-hidden="true"></div>
+  <div class="ritual-content">
+    <div class="ritual-candle" aria-hidden="true"><img class="ritual-candle-img" src="assets/candle.png" alt=""><span class="ritual-flame"></span></div>
+    <p class="ritual-brand">宠念记</p>
+    <p class="ritual-kicker">CHONG NIAN JI · PET MEMORIAL</p>
+    <h1 class="ritual-title">想它的时候，<br>为 TA 点亮一盏灯。</h1>
+    <button id="lightCandleBtn" class="ritual-button">点亮宠念记</button>
+    <p class="ritual-final-text">有些陪伴，不会熄灭。</p>
+  </div>
+</div>
+<button id="reopenRitual" class="reopen-ritual" aria-label="重新点灯" title="重新点灯">🕯</button>
+
+<!-- ============ 导航 ============ -->
+<nav id="nav">
+  <div class="brand-logo">宠念记<small>CHONG NIAN JI</small></div>
+  <ul class="nav-links">
+    <li><a href="#hero">首页</a></li>
+    <li><a href="#light">点亮记忆</a></li>
+    <li><a href="#brand">品牌故事</a></li>
+    <li><a href="#audience">目标人群</a></li>
+    <li><a href="#scene">场景互动</a></li>
+    <li><a href="#flow">AI 流程</a></li>
+    <li><a href="#matrix">内容种草</a></li>
+    <li><a href="#gallery">海报 Gallery</a></li>
+    <li><a href="#summary">总结提案</a></li>
+  </ul>
+  <a href="#brand" class="nav-cta">开始体验</a>
+</nav>
+
+<!-- ============ 小狗滚动进度条 ============ -->
+<div id="dogProgress" aria-hidden="true">
+  <div class="dp-track"><div class="dp-fill" id="dpFill"></div></div>
+  <div class="dp-dog" id="dpDog">
+    <div class="kubi-run"></div>
+    <img class="kubi-stand" src="assets/kubi-stand.png" alt="宠念记 kubi">
+  </div>
+</div>
+
+<!-- ============ M1 Hero ============ -->
+<section class="hero" id="hero">
+  <video class="hero-bgvideo" src="assets/hero.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="hero-scrim"></div>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-headline">
+        <svg class="title-swoosh" viewBox="0 0 620 220" preserveAspectRatio="none" aria-hidden="true"><path d="M6 150 C150 58 380 48 560 120 C616 144 590 192 516 174" fill="none" stroke="#E6C982" stroke-width="2" stroke-linecap="round"/></svg>
+        <h1 class="hero-title">有些陪伴，<br><span class="hl">不会熄灭。</span><span class="title-spark">✦</span></h1>
+      </div>
+    </div>
+  </div>
+  <a href="#brand" class="hero-cue" aria-label="向下"><span></span></a>
+</section>
+
+<div id="bloom" aria-hidden="true"></div>
+
+<!-- ============ 拾起回忆 · 互动场景 ============ -->
+<section class="section-pad pickup" id="pickup">
+  <div class="wrap pickup-grid">
+    <div class="reveal">
+      <div class="eyebrow">It Left Traces · 拾起回忆</div>
+      <h2 class="module-title">它不在了，<br>但它待过的角落，<br>还留着它的样子。</h2>
+      <p class="module-sub">轻触画面里它留下的东西，拾起一段你们的回忆。</p>
+      <div class="pickup-count" id="pkCount">已拾起 0 / 5 段回忆</div>
+      <p class="pickup-memory" id="pkMemory">点一点右边那些微微发光的地方。</p>
+      <div class="pickup-next" id="pkNext">
+        <a href="#light" class="rbtn gold">把回忆，写成一张卡片 →</a>
+      </div>
+    </div>
+    <div class="reveal pickup-scene" id="pkScene">
+      <img src="assets/room.jpg" alt="它待过的床头角落：香薰蜡烛、宠念记礼盒、小毯子、照片与旧玩具">
+      <button class="hot" style="left:18%;top:66%" data-m="这条小毯子，还留着它蜷成一团睡觉的形状。" aria-label="小毯子"></button>
+      <button class="hot" style="left:40%;top:40%" data-m="宠念记——把说不出口的想念，收进一盏温柔的香气里。" aria-label="宠念记礼盒"></button>
+      <button class="hot" style="left:53%;top:53%" data-m="点燃它的那一刻，房间安静下来，像它还在脚边打盹。" aria-label="香薰蜡烛"></button>
+      <button class="hot" style="left:45%;top:80%" data-m="照片里的那天，你们一起晒了好久好久的太阳。" aria-label="旧照片"></button>
+      <button class="hot" style="left:67%;top:64%" data-m="它最爱叼着这个跑来跑去，再放到门口，等你回家。" aria-label="旧玩具"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 点亮记忆 · 沉浸式纪念卡仪式 ============ -->
+<section class="section-pad ritual" id="light">
+  <div class="wrap ritual-inner">
+    <div class="reveal" style="text-align:center;margin-bottom:14px">
+      <div class="eyebrow" style="justify-content:center">Light a Memory · 沉浸式体验</div>
+      <h2 class="module-title">点亮一段记忆</h2>
+      <p class="module-sub" style="margin:0 auto">为它写一张只属于你们的纪念卡。慢慢来，没有标准答案——写完，让这盏光替你把想念收好。</p>
+    </div>
+
+    <div class="reveal" id="ritualForm">
+      <div class="q">
+        <div class="q-label"><b>一</b>你通常在什么时候想起它？</div>
+        <div class="opts" data-q="when" role="group" aria-label="什么时候想起它">
+          <button class="opt" aria-pressed="false" data-v="night">深夜</button>
+          <button class="opt" aria-pressed="false" data-v="home">回家时</button>
+          <button class="opt" aria-pressed="false" data-v="photo">看到旧照片时</button>
+          <button class="opt" aria-pressed="false" data-v="place">经过熟悉的地方时</button>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-label"><b>二</b>你最舍不得的，是它——</div>
+        <div class="opts" data-q="miss" role="group" aria-label="最舍不得的">
+          <button class="opt" aria-pressed="false" data-v="voice">的声音</button>
+          <button class="opt" aria-pressed="false" data-v="sleep">睡着的样子</button>
+          <button class="opt" aria-pressed="false" data-v="greet">迎接你的那一刻</button>
+          <button class="opt" aria-pressed="false" data-v="habit">一起生活的小习惯</button>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-label"><b>三</b>想对它说的一句话</div>
+        <label for="words" class="module-sub" style="display:block;margin-bottom:8px">写给它，它会收到的。</label>
+        <input type="text" id="words" maxlength="40" placeholder="例如：谢谢你曾经那么爱我。" autocomplete="off">
+      </div>
+      <div class="ritual-actions">
+        <button class="rbtn gold" id="genBtn">生成纪念卡</button>
+        <span class="module-sub" id="hintText">选择上面两项，并写下一句话。</span>
+      </div>
+    </div>
+
+    <div class="card-wrap" id="cardWrap">
+      <div class="mcard" id="mcard">
+        <div class="mc-brand">宠念记<small>CHONG NIAN JI</small></div>
+        <div class="mc-resp" id="mcResp"></div>
+        <div class="mc-user" id="mcUser"></div>
+        <div class="mc-paw" aria-hidden="true">🐾</div>
+        <div class="mc-slogan">有些陪伴，不会熄灭</div>
+      </div>
+      <div class="ritual-actions" style="justify-content:center;margin-top:26px">
+        <button class="rbtn gold" id="dlBtn">下载纪念卡</button>
+        <button class="rbtn ghost" id="resetBtn">重新填写</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M2 品牌故事 ============ -->
+<section class="section-pad" id="brand">
+  <div class="wrap brand-grid">
+    <div class="brand-visual reveal">
+      <img src="assets/poster-giftbox.jpg" alt="宠念记礼盒主视觉">
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Brand Story</div>
+      <h2 class="module-title">宠念记是什么？</h2>
+      <div class="divider-line"></div>
+      <p class="brand-lead">宠念记是一款面向宠物离别场景的情绪陪伴礼盒。它用香气、烛光、照片与纪念卡，把难以说出口的想念，转化为一个可以被完成的安慰仪式。</p>
+      <div class="info-blocks">
+        <div class="info-block"><div class="k">品牌名称</div><div class="v">宠念记</div></div>
+        <div class="info-block"><div class="k">产品品类</div><div class="v">宠物纪念香薰蜡烛礼盒</div></div>
+        <div class="info-block"><div class="k">产品定位</div><div class="v">宠物离别后的第一份安慰礼</div></div>
+        <div class="info-block clickable" id="sellpoint"><div class="k">核心卖点</div><div class="v">完整的纪念仪式</div></div>
+        <div class="box-parts" id="boxParts">
+          <div class="part-chip">香薰蜡烛<span>SCENTED CANDLE</span></div>
+          <div class="part-chip">照片卡<span>PHOTO CARD</span></div>
+          <div class="part-chip">纪念卡<span>MEMORIAL CARD</span></div>
+          <div class="part-chip">包装礼盒<span>GIFT BOX</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M2.5 目标人群 ============ -->
+<section class="section-pad audience" id="audience">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;margin-bottom:50px">
+      <div class="eyebrow">Target Audience</div>
+      <h2 class="module-title">宠念记，写给三类人</h2>
+      <p class="module-sub" style="margin:10px auto 0">不是所有养宠的人，而是此刻正与"想念"相处的人。</p>
+    </div>
+    <div class="aud-grid reveal">
+      <div class="aud-card">
+        <div class="aud-num">01</div>
+        <div class="aud-role">核心人群 · 失宠主人</div>
+        <h3>正在想念的人</h3>
+        <p>养宠 3 年以上、情感深度绑定的城市青年。宠物离开后陷入强烈想念，却找不到一个合适的方式安放情绪。</p>
+        <div class="aud-tags"><span>25–40 岁</span><span>一线 / 新一线</span><span>深度养宠</span><span>情绪敏感</span></div>
+      </div>
+      <div class="aud-card">
+        <div class="aud-num">02</div>
+        <div class="aud-role">关系人群 · 送礼者</div>
+        <h3>想关心却怕打扰的人</h3>
+        <p>身边朋友的宠物刚离开，想表达关心却怕说错话、怕打扰，需要一份得体而懂分寸的安慰礼。</p>
+        <div class="aud-tags"><span>朋友 / 同事</span><span>伴侣</span><span>注重心意</span><span>送礼场景</span></div>
+      </div>
+      <div class="aud-card">
+        <div class="aud-num">03</div>
+        <div class="aud-role">潜在人群 · 仪式感养宠族</div>
+        <h3>愿为情绪价值买单的人</h3>
+        <p>家有老年宠物、或注重生活仪式感的年轻人，愿意提前为告别做准备，也愿意为情绪价值与陪伴感买单。</p>
+        <div class="aud-tags"><span>Z 世代</span><span>悦己消费</span><span>仪式感</span><span>内容种草活跃</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M3 情绪洞察 ============ -->
+<section class="section-pad emotion" id="emotion">
+  <span class="floatdot" style="left:12%;top:20%"></span>
+  <span class="floatdot" style="left:86%;top:30%;animation-delay:3s"></span>
+  <span class="floatdot" style="left:70%;top:75%;animation-delay:5s"></span>
+  <div class="wrap emotion-grid">
+    <div class="reveal">
+      <div class="eyebrow">Emotion Insight</div>
+      <h2 class="module-title">用户需要的不是一件商品，<br>而是一个安放想念的方式。</h2>
+      <div class="divider-line"></div>
+      <p class="emotion-lead">宠物离别之后，很多人并不是马上需要被劝好，而是需要一个不被打扰、可以慢慢想念的空间。宠念记把"想念"变成一个具体动作：点燃蜡烛，看着照片，让香气陪自己安静一会儿。</p>
+    </div>
+    <div class="reveal">
+      <div class="bubbles" id="bubbles">
+        <div class="bubble" data-m="晚上关灯后，突然又想起它以前睡在床边的声音。">想念</div>
+        <div class="bubble" data-m="还没准备好和它说再见，总觉得它只是出了趟远门。">不舍</div>
+        <div class="bubble" data-m="那天太忙了，没能好好抱抱它，这件事我一直放不下。">遗憾</div>
+        <div class="bubble" data-m="家里突然很安静，进门时再也没有人跑过来迎接我。">孤独</div>
+        <div class="bubble" data-m="朋友的宠物离开了，我想安慰她，但又怕自己说错话。">怕打扰</div>
+        <div class="bubble" data-m="我想给它留一个小角落，好像它还在我的生活里。">想留下点什么</div>
+      </div>
+      <div class="monologue" id="monologue">点击左侧任一种情绪，听听这一刻的心里话。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M4 场景互动 ============ -->
+<section class="section-pad" id="scene">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;margin-bottom:14px">
+      <div class="eyebrow">Scenario Interaction</div>
+      <h2 class="module-title">在哪一个时刻，最需要宠念记？</h2>
+    </div>
+    <div class="scenes-pick reveal" id="scenesPick">
+      <div class="scene-card" data-s="0"><div class="en">To Comfort</div><h3>送礼安慰</h3><p>朋友的宠物离开了，我不知道怎么安慰她。</p></div>
+      <div class="scene-card" data-s="1"><div class="en">To Remember</div><h3>深夜想念</h3><p>深夜突然想起离开的毛孩子。</p></div>
+      <div class="scene-card" data-s="2"><div class="en">To Keep</div><h3>床头纪念角</h3><p>想给毛孩子留一个不会消失的位置。</p></div>
+    </div>
+    <div class="scene-detail reveal" id="sceneDetail">
+      <img id="sdImg" src="assets/xhs-comfort.png" alt="场景">
+      <div class="sd-fade show" id="sdText"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M5 AI 流程 ============ -->
+<section class="section-pad workflow" id="flow">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;margin-bottom:50px">
+      <div class="eyebrow">AI Workflow</div>
+      <h2 class="module-title">AI 如何把情绪转化为营销内容？</h2>
+      <p class="module-sub" style="margin:10px auto 0">点击任一节点，展开这一步的 AI 输入、输出与对应成果。</p>
+    </div>
+    <div class="timeline reveal" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ============ M5.5 场景评估 ============ -->
+<section class="section-pad eval" id="eval">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;margin-bottom:36px">
+      <div class="eyebrow">Scenario Evaluation</div>
+      <h2 class="module-title">12 个场景，哪些值得重点投放？</h2>
+      <p class="module-sub" style="margin:10px auto 0">基于用户需求洞察，从市场大小、竞品优势、创意出圈度三维度系统拆解。点击分类筛选。</p>
+    </div>
+    <div class="tabs reveal" id="evalTabs" style="justify-content:center;flex-wrap:wrap">
+      <div class="tab active" data-c="全部">全部</div>
+      <div class="tab" data-c="日常陪伴">日常陪伴</div>
+      <div class="tab" data-c="社交分享">社交分享</div>
+      <div class="tab" data-c="精致生活">精致生活</div>
+      <div class="tab" data-c="节日仪式">节日仪式</div>
+    </div>
+    <div class="eval-grid reveal" id="evalGrid"></div>
+    <div class="eval-charts reveal">
+      <div class="chart-head"><div class="eyebrow">AI Output</div><h3>AI 输出：场景表现综合评估</h3></div>
+      <div class="chart-legend">
+        <span><i style="background:#C7A86B"></i>市场大小</span>
+        <span><i style="background:#D99A55"></i>竞品优势</span>
+        <span><i style="background:#8B9078"></i>创意出圈度</span>
+      </div>
+      <div class="charts-2col">
+        <div class="chart-box"><svg id="radarSvg" viewBox="0 0 360 360"></svg><div class="chart-cap">三维度雷达 · 12 场景</div></div>
+        <div class="chart-box"><svg id="barSvg" viewBox="0 0 560 320"></svg><div class="chart-cap">分场景三维度柱状对比</div></div>
+      </div>
+    </div>
+    <div class="eval-insights reveal" id="evalInsights"></div>
+  </div>
+</section>
+
+<!-- ============ M6 内容矩阵 ============ -->
+<section class="section-pad" id="matrix">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:34px">
+      <div class="eyebrow">Content Matrix</div>
+      <h2 class="module-title">让产品进入真实生活场景</h2>
+      <div class="divider-line"></div>
+    </div>
+    <div class="matrix-grid reveal">
+      <div>
+        <div class="tabs" id="tabs">
+          <div class="tab active" data-t="0">送礼安慰</div>
+          <div class="tab" data-t="1">深夜想念</div>
+          <div class="tab" data-t="2">床头纪念角</div>
+        </div>
+        <div class="m-fade" id="mFade">
+          <div class="matrix-title" id="mTitle"></div>
+          <div class="matrix-body" id="mBody"></div>
+          <div class="matrix-tags" id="mTags"></div>
+        </div>
+      </div>
+      <div class="xhs-card">
+        <img id="xhsImg" src="assets/xhs-comfort.png" alt="小红书封面">
+        <div class="xhs-meta">
+          <div class="t" id="xhsTitle"></div>
+          <div class="xhs-foot">
+            <div class="ava"></div><span>宠念记官方</span>
+            <span class="like"><span class="heart">♥</span> <span id="xhsLike">1.2w</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M7 Gallery ============ -->
+<section class="gallery-sec section-pad" id="gallery">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;margin-bottom:10px">
+      <div class="eyebrow">Visual Gallery</div>
+      <h2 class="module-title">让想念被看见</h2>
+      <p class="module-sub" style="margin:10px auto 0">AI 生成海报成果回顾 —— 从产品质感、情绪陪伴到场景种草的视觉延展。左右切换查看，点击放大。</p>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="cf-arrow prev" id="cfPrev">‹</div>
+    <div class="coverflow" id="coverflow"></div>
+    <div class="cf-arrow next" id="cfNext">›</div>
+  </div>
+  <div class="cf-dots" id="cfDots"></div>
+</section>
+
+<!-- Gallery 灯箱 -->
+<div class="lightbox" id="lightbox">
+  <div class="lb-close" id="lbClose">×</div>
+  <div class="lb-inner">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-info">
+      <div class="eyebrow">Poster Detail</div>
+      <h3 id="lbTitle"></h3>
+      <div class="lb-row"><div class="lab">风格关键词</div><div class="lb-tags" id="lbKw"></div></div>
+      <div class="lb-row"><div class="lab">适用场景</div><div class="val" id="lbScene"></div></div>
+      <div class="lb-row"><div class="lab">传播用途</div><div class="val" id="lbUse"></div></div>
+      <div class="lb-row"><div class="lab">AI 创意说明</div><div class="val" id="lbAi"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ M8 分镜 ============ -->
+<section class="section-pad" id="board">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;margin-bottom:50px">
+      <div class="eyebrow">Video Storyboard</div>
+      <h2 class="module-title">让情绪从静态海报延展为动态内容</h2>
+    </div>
+    <div class="boards reveal" id="boards"></div>
+  </div>
+</section>
+
+<!-- ============ M9 总结 ============ -->
+<section class="section-pad summary" id="summary">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;margin-bottom:50px">
+      <div class="eyebrow">Final Summary</div>
+      <h2 class="module-title">宠念记卖的不是香薰，而是安慰仪式。</h2>
+    </div>
+    <div class="strat-grid reveal">
+      <div class="strat"><div class="en">Strategy 01</div><h3>情绪共鸣</h3><p>从宠物离别后的真实情绪切入，先讲想念，再讲产品，降低广告感。</p></div>
+      <div class="strat"><div class="en">Strategy 02</div><h3>场景种草</h3><p>围绕送礼安慰、深夜想念、床头纪念角三个高价值场景持续输出内容。</p></div>
+      <div class="strat"><div class="en">Strategy 03</div><h3>视觉转化</h3><p>通过视频背景、AI 海报 Gallery、小红书封面、动画分镜，形成完整传播矩阵。</p></div>
+    </div>
+    <div class="conclusion reveal">
+      <p class="big">宠念记要绑定的不是"香薰品类"，<br>而是"想念毛孩子时的安慰仪式"。</p>
+      <p class="slogan">有些陪伴，不会熄灭。</p>
+      <a href="#hero" class="back-top">返回首页 ↑</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  宠念记 CHONG NIAN JI · 沉浸式互动 AI 营销提案 ｜ 提案人：<b>黄嘉仪 202304150441</b>
+</footer>
+
+<!-- ============ 修改面板 ============ -->
+<button id="editToggle" title="打开修改面板">✎</button>
+<aside id="editPanel">
+  <div class="ep-head">
+    <h4>修改面板</h4>
+    <button class="ep-close" id="epClose">×</button>
+  </div>
+  <div class="ep-body">
+
+    <div class="ep-group">
+      <h5>主题配色</h5>
+      <div class="ep-color"><span>背景 · 暖米白</span><input type="color" data-var="--ivory" value="#f7f2e9"></div>
+      <div class="ep-color"><span>标题 · 深咖</span><input type="color" data-var="--ink" value="#3a2d24"></div>
+      <div class="ep-color"><span>正文 · 棕</span><input type="color" data-var="--ink-soft" value="#6e5c4e"></div>
+      <div class="ep-color"><span>点缀 · 香槟金</span><input type="color" data-var="--champagne" value="#c7a86b"></div>
+      <div class="ep-color"><span>高亮 · 烛光橙</span><input type="color" data-var="--candle" value="#d99a55"></div>
+      <div class="ep-hint">一键试用配色方案：</div>
+      <div class="ep-swatches" id="epPresets"></div>
+    </div>
+
+    <div class="ep-group">
+      <h5>文字编辑</h5>
+      <div class="ep-toggle" id="epEditText"><div class="ep-switch"></div><span>开启后，点页面文字直接改</span></div>
+      <div class="ep-hint">开启「文字编辑」后，标题、正文、Slogan 等都能直接点开修改。改完关掉开关即可。<br>（场景/流程/Gallery 等卡片内文字由数据生成，需要改这部分直接告诉我。）</div>
+    </div>
+
+    <div class="ep-group">
+      <h5>小狗 kubi</h5>
+      <div class="ep-color"><span>大小</span><input type="range" id="kubiSize" min="30" max="84" step="1" value="46" style="width:140px"></div>
+      <div class="ep-color"><span>走路速度</span><input type="range" id="kubiSpeed" min="0" max="100" step="1" value="65" style="width:140px"></div>
+      <div class="ep-toggle" id="kubiAlways"><div class="ep-switch"></div><span>让它一直小跑</span></div>
+      <div class="ep-toggle" id="kubiHide" style="margin-top:10px"><div class="ep-switch"></div><span>隐藏小狗</span></div>
+    </div>
+
+    <div class="ep-group">
+      <h5>保存与导出</h5>
+      <button class="ep-btn" id="epSave">💾 保存我的修改（本地）</button>
+      <button class="ep-btn primary" id="epExport">⬇ 导出修改后的网页</button>
+      <button class="ep-btn" id="epReset">↺ 恢复默认</button>
+      <div class="ep-hint">「保存」记在本机浏览器，下次打开自动还原。「导出」下载一个新的 index.html，连同 assets 文件夹一起就能交。</div>
+    </div>
+
+  </div>
+</aside>
+
+<script>
+/* ===== 导航滚动态 ===== */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+
+/* ===== 滚动淡入 ===== */
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== Hero 视频：进入视口时播放，移出时暂停（省电）===== */
+(function(){
+  const v=document.querySelector('.hs-video');
+  if(!v)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){v.play&&v.play().catch(()=>{});}else{v.pause&&v.pause();}
+  }),{threshold:.15});
+  io.observe(v);
+})();
+
+(function(){
+  const dog=document.getElementById('dpDog'),fill=document.getElementById('dpFill');
+  if(!dog)return;
+  let lastY=scrollY,idle;
+  function upd(){
+    const h=(document.documentElement.scrollHeight-innerHeight)||1;
+    const p=Math.min(1,Math.max(0,scrollY/h));
+    const pos=3+p*94;
+    fill.style.width=pos+'%';
+    dog.style.left=pos+'%';
+    if(scrollY<lastY-1)dog.classList.add('back');
+    else if(scrollY>lastY+1)dog.classList.remove('back');
+    lastY=scrollY;
+    dog.classList.add('walk');clearTimeout(idle);idle=setTimeout(()=>dog.classList.remove('walk'),300);
+  }
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+
+/* ===== M2 核心卖点展开 ===== */
+const sp=document.getElementById('sellpoint'),bp=document.getElementById('boxParts');
+sp.addEventListener('click',()=>{sp.classList.toggle('open');bp.classList.toggle('show')});
+
+/* ===== M3 情绪气泡 ===== */
+const mono=document.getElementById('monologue');
+document.querySelectorAll('#bubbles .bubble').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#bubbles .bubble').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    mono.classList.remove('show');
+    setTimeout(()=>{mono.textContent='“'+b.dataset.m+'”';mono.classList.add('show')},180);
+  });
+});
+
+/* ===== M4 场景选择器 ===== */
+const scenes=[
+  {img:'assets/xhs-comfort.png',title:'To Comfort｜送礼安慰',persona:'刚失去宠物的朋友 / 想表达关心却怕说错话的人',emo:['心疼','不安','怕打扰'],resp:'一份"不打扰但很懂"的安慰礼，让关心有了得体的出口。',xhs:'朋友的毛孩子走了，我送了她一盏"不打扰但很懂"的礼物',tags:['#宠物离别','#安慰礼物','#小红书送礼']},
+  {img:'assets/xhs-night.png',title:'To Remember｜深夜想念',persona:'宠物离开不久、夜里容易触景生情的主人',emo:['想念','遗憾','睡前难过'],resp:'点一盏香薰，让想念有一个具体的动作，陪自己安静一会儿。',xhs:'想 TA 了，就点一盏宠念记',tags:['#睡前仪式感','#情绪疗愈','#宠物纪念']},
+  {img:'assets/xhs-corner.png',title:'To Keep｜床头纪念角',persona:'希望把回忆长期留存、需要仪式感的主人',emo:['想留住回忆','需要仪式感'],resp:'用照片、纪念卡、烛光布置一个专属纪念角，把 TA 认真记在生活里。',xhs:'给毛孩子留一个不会消失的小小位置',tags:['#房间布置','#床头纪念角','#宠物纪念礼物']}
+];
+const sdImg=document.getElementById('sdImg'),sdText=document.getElementById('sdText');
+function renderScene(i){
+  const s=scenes[i];
+  sdText.classList.remove('show');
+  setTimeout(()=>{
+    sdImg.src=s.img;
+    sdText.innerHTML=`<h3>${s.title}</h3>
+      <div class="sd-row"><div class="sd-label">用户画像</div>${s.persona}</div>
+      <div class="sd-row"><div class="sd-label">情绪关键词</div><div class="sd-tags">${s.emo.map(e=>`<span class="sd-tag">${e}</span>`).join('')}</div></div>
+      <div class="sd-row"><div class="sd-label">产品回应</div>${s.resp}</div>
+      <div class="sd-row"><div class="sd-label">小红书标题</div><div class="sd-xhs">「${s.xhs}」</div></div>
+      <div class="sd-row"><div class="sd-label">推荐标签</div><div class="sd-tags">${s.tags.map(t=>`<span class="sd-tag">${t}</span>`).join('')}</div></div>`;
+    sdText.classList.add('show');
+  },200);
+}
+document.querySelectorAll('#scenesPick .scene-card').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('#scenesPick .scene-card').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    renderScene(+c.dataset.s);
+  });
+});
+document.querySelector('#scenesPick .scene-card').classList.add('active');
+renderScene(0);
+
+/* ===== M5 AI 流程 ===== */
+const flow=[
+  {en:'Insight',cn:'洞察',desc:'识别核心情绪与痛点',in:'宠物离别人群的真实情绪、社交平台关键词、用户独白。',out:'核心情绪图谱：想念 / 不舍 / 遗憾 / 怕打扰 / 想留下点什么。',ex:'→ 情绪洞察模块的 6 个可点击情绪气泡。'},
+  {en:'Scenario',cn:'场景',desc:'生成高价值使用场景',in:'核心情绪 + 产品功能（香气 / 烛光 / 照片 / 纪念卡）。',out:'送礼安慰、深夜想念、床头纪念角三大场景。',ex:'→ 场景互动模块的三张场景卡。'},
+  {en:'Evaluation',cn:'评估',desc:'筛选最优场景',in:'市场大小、竞品优势、创意出图度、情绪共鸣度四维度。',out:'保留情绪强、可视化强、可持续输出的核心场景。',ex:'→ 场景评估矩阵：12 个场景的三维度打分与策略洞察。'},
+  {en:'Content',cn:'文案',desc:'输出种草内容',in:'选定场景 + 品牌语气（克制、温柔、不煽情）。',out:'小红书标题、正文、标签与种草逻辑。',ex:'→ 内容矩阵模块的三个 Tab 文案。'},
+  {en:'Visual',cn:'视觉',desc:'生成海报与封面',in:'统一风格提示词：暖米白、烛光、浅景深、高级香薰质感。',out:'产品特写、礼盒主视觉、创意插画、种草封面等系列海报。',ex:'→ 海报 Gallery 的 5 张成果。'},
+  {en:'Campaign',cn:'整合',desc:'形成传播方案',in:'海报 + 文案 + 视频分镜 + 投放节奏。',out:'一套完整的 AI 营销传播方案与节日营销节点。',ex:'→ 短视频分镜与最终策略总结。'}
+];
+const tl=document.getElementById('timeline');
+tl.innerHTML=flow.map((f,i)=>`
+  <div class="flow-node" data-i="${i}">
+    <div class="dot">${i+1}</div>
+    <div class="flow-head">
+      <span class="en">${f.en}</span><span class="cn">${f.cn}</span><span class="desc">${f.desc}</span>
+    </div>
+    <div class="flow-body">
+      <div class="io-row"><div class="io-tag">AI 输入</div><p>${f.in}</p></div>
+      <div class="io-row"><div class="io-tag">AI 输出</div><p>${f.out}</p></div>
+      <div class="io-row"><div class="io-tag">成果示例</div><p>${f.ex}</p></div>
+    </div>
+  </div>`).join('');
+tl.querySelectorAll('.flow-head').forEach(h=>{
+  h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));
+});
+tl.querySelector('.flow-node').classList.add('open');
+
+/* ===== M5.5 场景评估 ===== */
+const evScenes=[
+  {n:'独处疗愈时刻',cat:'日常陪伴',m:'大',c:'高',o:'中',star:1,d:'下班后独处，不想社交，只想被温柔气味包围，提供稳定情绪陪伴。'},
+  {n:'居家下午茶伴侣',cat:'日常陪伴',m:'中',c:'高',o:'大',d:'撸猫看电影，香薰与饮品甜点组成轻松的居家仪式感。'},
+  {n:'创意居家调性基调',cat:'日常陪伴',m:'中',c:'中',o:'中',d:'DIY 空间、香氛开箱、桌面布置，增强画面氛围与品牌识别。'},
+  {n:'好友闺蜜小聚',cat:'社交分享',m:'大',c:'高',o:'大',star:1,d:'家中小聚的桌面氛围物件，适合拍照分享与礼物推荐。'},
+  {n:'户外野餐与露营',cat:'社交分享',m:'中',c:'高',o:'大',d:'轻露营、草地野餐、宠物同行，香薰提升照片质感与生活方式表达。'},
+  {n:'派对氛围组饮品',cat:'社交分享',m:'中',c:'中',o:'中',d:'聚会派对与生日布置，香薰承担装饰与香气记忆点。'},
+  {n:'佐餐搭配探索',cat:'精致生活',m:'中',c:'中',o:'中',d:'与火锅、下午茶、烘焙联动，强调气味与餐桌仪式感的搭配。'},
+  {n:'运动健身后的小奖励',cat:'精致生活',m:'小',c:'高',o:'大',d:'健身后回家点燃香薰，完成从紧张到放松的自我奖励切换。'},
+  {n:'文艺休闲场合陪伴',cat:'精致生活',m:'小',c:'高',o:'大',d:'读书、手帐、写作、livehouse 后放松，强化慢生活与情绪疗愈标签。'},
+  {n:'节日温馨家宴',cat:'节日仪式',m:'中',c:'中',o:'中',d:'中秋、元旦、生日等家庭聚会，香薰作为氛围物与礼物承接祝福。'},
+  {n:'浪漫约会/纪念日',cat:'节日仪式',m:'中',c:'高',o:'大',d:'纪念日、情侣礼物场景，香薰既是礼物也是氛围道具，便于情感表达。'},
+  {n:'宠物纪念日礼物',cat:'节日仪式',m:'中',c:'高',o:'大',star:1,d:'围绕宠物生日、离别纪念与照片插画卡片，突出"把想念留香"的情绪价值。'}
+];
+const LV={'大':3,'高':3,'中':2,'小':1};
+function bar(label,v){
+  const lv=LV[v],segs=[1,2,3].map(i=>`<div class="ev-seg ${i<=lv?'on':''} ${lv===2?'mid':''}"></div>`).join('');
+  return `<div class="ev-dim"><span class="lab">${label}</span><div class="ev-bar">${segs}</div><span class="ev-val">${v}</span></div>`;
+}
+const evGrid=document.getElementById('evalGrid');
+function renderEval(cat){
+  evGrid.innerHTML=evScenes.filter(s=>cat==='全部'||s.cat===cat).map(s=>`
+    <div class="ev-card ${s.star?'core':''}">
+      ${s.star?'<span class="ev-star">核心推荐</span>':''}
+      <div class="ev-cat">${s.cat}</div>
+      <h4>${s.n}</h4>
+      <div class="ev-d">${s.d}</div>
+      ${bar('市场大小',s.m)}${bar('竞品优势',s.c)}${bar('创意出圈度',s.o)}
+    </div>`).join('');
+}
+document.querySelectorAll('#evalTabs .tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('#evalTabs .tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');renderEval(t.dataset.c);
+}));
+renderEval('全部');
+const evInsights=[
+  {ic:'🐾',t:'高潜力场景聚焦',d:'日常独处疗愈与好友闺蜜小聚是市场需求大、出圈潜力高的"双高"场景，作为内容投放核心阵地；创意围绕"自我奖励仪式"与"香氛陪伴感"展开。'},
+  {ic:'▲',t:'差异化优势场景',d:'户外野餐露营与文艺休闲场合中，宠物香薰的自然属性与场景调性高度契合，竞品替代性较弱，适合打造样板式场景图文。'},
+  {ic:'⚡',t:'谨慎结合场景',d:'运动健身后的奖励场景创意度高，但需求教育成本更高，应以轻量化内容测试为主，不宜作为第一阶段主推场景。'},
+  {ic:'🎁',t:'节日节点转化',d:'宠物纪念日、生日、520、圣诞等节点适合承接礼盒转化，突出插画定制、纪念卡片与香气陪伴三重卖点。'}
+];
+document.getElementById('evalInsights').innerHTML=evInsights.map(i=>`
+  <div class="eval-ins"><div class="ic">${i.ic}</div><h5>${i.t}</h5><p>${i.d}</p></div>`).join('');
+
+/* —— 评估图表（纯 SVG，无外部库）—— */
+const DIMS=[{k:'m',name:'市场大小',c:'#C7A86B'},{k:'c',name:'竞品优势',c:'#D99A55'},{k:'o',name:'创意出圈度',c:'#8B9078'}];
+const lvl=v=>LV[v];
+(function radar(){
+  const N=evScenes.length,cx=180,cy=178,R=118,ang=i=>(-90+i*360/N)*Math.PI/180;
+  let s='';
+  for(let r=1;r<=3;r++){let p=[];for(let i=0;i<N;i++){const rr=R*r/3;p.push((cx+rr*Math.cos(ang(i))).toFixed(1)+','+(cy+rr*Math.sin(ang(i))).toFixed(1))}s+=`<polygon points="${p.join(' ')}" fill="none" stroke="#E2D2AE" stroke-width="1"/>`}
+  for(let i=0;i<N;i++){
+    const x=cx+R*Math.cos(ang(i)),y=cy+R*Math.sin(ang(i));
+    s+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#EFE6D6"/>`;
+    const lx=cx+(R+12)*Math.cos(ang(i)),ly=cy+(R+12)*Math.sin(ang(i)),co=Math.cos(ang(i));
+    const an=Math.abs(co)<.3?'middle':(co>0?'start':'end');
+    s+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="8" fill="#6E5C4E" text-anchor="${an}" dominant-baseline="middle">${evScenes[i].n.slice(0,5)}</text>`;
+  }
+  DIMS.forEach(d=>{let p=[];for(let i=0;i<N;i++){const rr=R*lvl(evScenes[i][d.k])/3;p.push((cx+rr*Math.cos(ang(i))).toFixed(1)+','+(cy+rr*Math.sin(ang(i))).toFixed(1))}s+=`<polygon points="${p.join(' ')}" fill="${d.c}33" stroke="${d.c}" stroke-width="1.6"/>`});
+  document.getElementById('radarSvg').innerHTML=s;
+})();
+(function bar(){
+  const N=evScenes.length,L=30,Rp=12,T=16,B=78,W=560,H=320;
+  const pw=W-L-Rp,ph=H-T-B,base=T+ph,gw=pw/N,bw=gw/4.4;
+  let s='';
+  for(let g=1;g<=3;g++){const y=base-ph*g/3;s+=`<line x1="${L}" y1="${y.toFixed(1)}" x2="${W-Rp}" y2="${y.toFixed(1)}" stroke="#EFE6D6"/><text x="${L-6}" y="${y.toFixed(1)}" font-size="9" fill="#9A8a79" text-anchor="end" dominant-baseline="middle">${g}</text>`}
+  evScenes.forEach((sc,i)=>{
+    const gx=L+i*gw,mid=gx+gw/2;
+    DIMS.forEach((d,j)=>{const v=lvl(sc[d.k]),bh=ph*v/3,x=mid-(bw*1.5+2)+j*(bw+2),y=base-bh;
+      s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${d.c}"/>`});
+    s+=`<text x="${mid.toFixed(1)}" y="${base+9}" font-size="8" fill="#6E5C4E" text-anchor="end" transform="rotate(-42 ${mid.toFixed(1)} ${base+9})">${sc.n.slice(0,6)}</text>`;
+  });
+  s+=`<line x1="${L}" y1="${base}" x2="${W-Rp}" y2="${base}" stroke="#C7A86B" stroke-width="1.2"/>`;
+  document.getElementById('barSvg').innerHTML=s;
+})();
+
+/* ===== M6 内容矩阵 ===== */
+const matrix=[
+  {title:'朋友的毛孩子走了，我送了她一盏"不打扰但很懂"的礼物',body:'朋友的狗狗离开后，我一直不知道该怎么安慰她。后来我送了她一盏宠念记，里面有香薰蜡烛、照片卡和纪念卡。点燃的时候，好像想念终于有了一个出口。',tags:['#宠物离别','#宠物纪念','#安慰礼物','#小红书送礼','#宠念记'],img:'assets/xhs-comfort.png',like:'1.2w'},
+  {title:'想 TA 了，就点一盏宠念记',body:'有时候不是白天不难过，只是白天太忙了。到晚上关灯后，才突然想起它以前睡在床边的声音。我把它的照片放在床头，点上这盏宠念记，好像它还在陪我。',tags:['#睡前仪式感','#宠物离别','#宠物纪念角','#情绪疗愈','#宠念记'],img:'assets/xhs-night.png',like:'2.4w'},
+  {title:'给毛孩子留一个不会消失的小小位置',body:'我在床头给它留了一个小角落，放照片、纪念卡和香薰蜡烛。香气点起来的时候，房间会变得很安静，也像是把它认真记在了生活里。',tags:['#房间布置','#宠物纪念','#床头纪念角','#宠物纪念礼物','#宠念记'],img:'assets/xhs-corner.png',like:'8632'}
+];
+const mFade=document.getElementById('mFade'),mTitle=document.getElementById('mTitle'),mBody=document.getElementById('mBody'),mTags=document.getElementById('mTags'),xhsImg=document.getElementById('xhsImg'),xhsTitle=document.getElementById('xhsTitle'),xhsLike=document.getElementById('xhsLike');
+function renderMatrix(i){
+  const m=matrix[i];
+  mFade.classList.add('out');
+  setTimeout(()=>{
+    mTitle.textContent=m.title;mBody.textContent=m.body;
+    mTags.innerHTML=m.tags.map(t=>`<span>${t}</span>`).join(' ');
+    xhsImg.src=m.img;xhsTitle.textContent=m.title;xhsLike.textContent=m.like;
+    mFade.classList.remove('out');
+  },200);
+}
+document.querySelectorAll('#tabs .tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');renderMatrix(+t.dataset.t);
+  });
+});
+renderMatrix(0);
+
+/* ===== M7 Gallery 弧形展墙 ===== */
+const posters=[
+  {img:'assets/poster-puffy.png',title:'膨胀质感海报',kw:['高级','礼盒感','包装质感','光泽'],scene:'品牌主视觉、产品海报',use:'用 3D 膨胀金属质感包裹产品，强化高端礼盒与包装的精致感。',ai:'金色膨胀(puffy)质感渲染，柔软高光，香薰瓶身居中，奢华礼盒视觉语言。'},
+  {img:'assets/poster-split.png',title:'分屏互动式创意海报',kw:['过去与现在','陪伴与想念','情绪对比','分屏'],scene:'品牌故事页、社交传播',use:'左右分屏对比"陪伴"与"想念"两个时刻，制造情绪张力。',ai:'左右分屏构图，暖白日景 vs 深蓝夜景，真实人物 + 产品摆放，情绪叙事。'},
+  {img:'assets/poster-closeup.png',title:'产品极致特写海报',kw:['烛光','香气','温暖','治愈'],scene:'产品详情页、小红书封面',use:'真实产品摄影 + 烛光特写，突出香薰礼盒的质感与治愈氛围。',ai:'真实产品广告摄影，暖白与浅米调，浅景深、柔和烛光，高级香薰品牌质感。'},
+  {img:'assets/poster-store.png',title:'都市微缩概念店海报',kw:['概念店','城市治愈','品牌空间','微缩'],scene:'品牌延展、线下快闪视觉',use:'以微缩概念店 diorama 呈现品牌空间，适合线下快闪与品牌延展。',ai:'等距微缩立体场景(diorama)，夜晚城市概念店，暖光橱窗，精致建模质感。'},
+  {img:'assets/poster-doodle.png',title:'涂鸦海报',kw:['轻松','日常','记忆','陪伴'],scene:'年轻化传播、社交平台轻内容',use:'手绘涂鸦风降低离别话题的沉重感，适合社交平台轻内容传播。',ai:'黑色线描涂鸦风，人物与宠物日常片段环绕产品，"用香味留住记忆"主题。'}
+];
+const cf=document.getElementById('coverflow'),dots=document.getElementById('cfDots');
+let cur=0;
+cf.innerHTML=posters.map((p,i)=>`<div class="cf-item" data-i="${i}">
+  <img src="${p.img}" alt="${p.title}">
+  <div class="cf-cap"><h4>${p.title}</h4><div class="kw">${p.kw.join(' / ')}</div></div>
+</div>`).join('');
+dots.innerHTML=posters.map((_,i)=>`<div class="cf-dot" data-i="${i}"></div>`).join('');
+const items=[...cf.querySelectorAll('.cf-item')],dotEls=[...dots.querySelectorAll('.cf-dot')];
+function layout(){
+  items.forEach((el,i)=>{
+    let off=i-cur;
+    const abs=Math.abs(off);
+    const tx=off*220, rot=off*-32, tz=-abs*180, sc=Math.max(.6,1-abs*.16);
+    el.style.transform=`translateX(${tx}px) translateZ(${tz}px) rotateY(${rot}deg) scale(${sc})`;
+    el.style.opacity=abs>2?0:1-abs*.18;
+    el.style.zIndex=100-abs;
+    el.classList.toggle('center',off===0);
+    el.style.pointerEvents=abs>2?'none':'auto';
+  });
+  dotEls.forEach((d,i)=>d.classList.toggle('active',i===cur));
+}
+function go(i){cur=(i+posters.length)%posters.length;layout()}
+document.getElementById('cfPrev').onclick=()=>go(cur-1);
+document.getElementById('cfNext').onclick=()=>go(cur+1);
+dotEls.forEach(d=>d.onclick=()=>go(+d.dataset.i));
+items.forEach(el=>el.addEventListener('click',()=>{
+  const i=+el.dataset.i;
+  if(i!==cur){go(i);return;}
+  openLightbox(i);
+}));
+layout();
+/* 键盘 + 拖拽 */
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1);});
+let dragX=null;
+const stage=document.querySelector('.stage');
+stage.addEventListener('pointerdown',e=>dragX=e.clientX);
+stage.addEventListener('pointerup',e=>{if(dragX===null)return;const d=e.clientX-dragX;if(d>60)go(cur-1);else if(d<-60)go(cur+1);dragX=null;});
+
+/* Gallery 灯箱 */
+const lb=document.getElementById('lightbox');
+function openLightbox(i){
+  const p=posters[i];
+  document.getElementById('lbImg').src=p.img;
+  document.getElementById('lbTitle').textContent=p.title;
+  document.getElementById('lbKw').innerHTML=p.kw.map(k=>`<span>${k}</span>`).join('');
+  document.getElementById('lbScene').textContent=p.scene;
+  document.getElementById('lbUse').textContent=p.use;
+  document.getElementById('lbAi').textContent=p.ai;
+  lb.classList.add('show');
+}
+document.getElementById('lbClose').onclick=()=>lb.classList.remove('show');
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('show')});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('show')});
+
+/* ===== M8 分镜 ===== */
+const boards=[
+  {title:'失宠安慰礼',scene:'礼盒打开，纪念卡缓缓弹出，烛光亮起，爪印轻轻落下。',focus:'朋友的宠物离开后，一份不打扰但很懂的安慰礼。',rhythm:'开盒特写 → 卡片弹出 → 点烛 → 爪印定格',cap:'把说不出口的安慰，放进香气里。',plat:'小红书 / 视频号'},
+  {title:'深夜想念',scene:'夜晚房间，月光照进窗边，照片被烛光照亮，香气慢慢扩散。',focus:'想 TA 了，就点一盏宠念记。',rhythm:'空镜夜景 → 照片特写 → 点烛 → 暖光弥漫',cap:'夜深的时候，想念会自己回来。',plat:'抖音 / 视频号'},
+  {title:'床头纪念角',scene:'照片、纪念卡、香薰蜡烛依次摆放在床头，形成一个完整纪念角。',focus:'给毛孩子留一个不会消失的小小位置。',rhythm:'逐件摆放 → 全景纪念角 → 烛光定格',cap:'它来过，也一直被记得。',plat:'小红书 / 私域'}
+];
+document.getElementById('boards').innerHTML=boards.map((b,i)=>`
+  <div class="board" data-i="${i}">
+    <div class="num">0${i+1}</div>
+    <h3>${b.title}</h3>
+    <div class="scene">${b.scene}</div>
+    <div class="board-detail">
+      <div class="bd-row"><b>传播重点</b><br>${b.focus}</div>
+      <div class="bd-row"><b>镜头节奏</b><br>${b.rhythm}</div>
+      <div class="bd-row"><b>文案字幕</b><br>「${b.cap}」</div>
+      <div class="bd-row"><b>适配平台</b><br>${b.plat}</div>
+    </div>
+  </div>`).join('');
+document.querySelectorAll('#boards .board').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('open')));
+
+/* ===== 修改面板 ===== */
+const editToggle=document.getElementById('editToggle');
+if(editToggle){
+  const panel=document.getElementById('editPanel');
+  const LS='cnj_edits_v1';
+  let store={colors:{},texts:{}};
+  try{store=Object.assign(store,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
+  store.dog=Object.assign({h:46,speedV:65,always:false,hidden:false},store.dog||{});
+
+  /* —— 配色 —— */
+  const ovStyle=document.getElementById('user-overrides');
+  const colorInputs=[...panel.querySelectorAll('input[data-var]')];
+  function applyColors(){
+    const rules=Object.entries(store.colors).map(([k,v])=>`${k}:${v}`).join(';');
+    ovStyle.textContent=rules?`:root{${rules}}`:'';
+    colorInputs.forEach(inp=>{if(store.colors[inp.dataset.var])inp.value=store.colors[inp.dataset.var]});
+  }
+  colorInputs.forEach(inp=>inp.addEventListener('input',()=>{
+    store.colors[inp.dataset.var]=inp.value;applyColors();
+  }));
+  /* 预设配色 */
+  const presets=[
+    {name:'默认暖米',c:{'--ivory':'#f7f2e9','--ink':'#3a2d24','--ink-soft':'#6e5c4e','--champagne':'#c7a86b','--candle':'#d99a55'}},
+    {name:'象牙香槟',c:{'--ivory':'#faf6ee','--ink':'#33291f','--ink-soft':'#6b5a4a','--champagne':'#bfa15f','--candle':'#cf9450'}},
+    {name:'冷灰高级',c:{'--ivory':'#f2f0ec','--ink':'#2f2b27','--ink-soft':'#6a655e','--champagne':'#a99878','--candle':'#b98c5a'}},
+    {name:'暖橄榄',c:{'--ivory':'#f4f1e6','--ink':'#363125','--ink-soft':'#5f5c4a','--champagne':'#9aa07f','--candle':'#c79a52'}}
+  ];
+  const presetWrap=document.getElementById('epPresets');
+  presetWrap.innerHTML=presets.map((p,i)=>`<div class="ep-swatch" title="${p.name}" data-i="${i}" style="background:linear-gradient(135deg,${p.c['--champagne']},${p.c['--ink']})"></div>`).join('');
+  presetWrap.querySelectorAll('.ep-swatch').forEach(s=>s.addEventListener('click',()=>{
+    store.colors=Object.assign({},presets[+s.dataset.i].c);applyColors();
+  }));
+
+  /* —— 文字编辑 —— */
+  const EDIT_SEL='.hero-title,.hero-sub,.hero-brand,.module-title,.module-sub,.brand-lead,.emotion-lead,.aud-role,.aud-card h3,.aud-card p,.slogan,.conclusion .big,.strat h3,.strat p,.scene-card h3,.scene-card p';
+  const editEls=[...document.querySelectorAll(EDIT_SEL)];
+  editEls.forEach((el,i)=>el.dataset.eid=i);
+  // 还原已保存文字
+  Object.entries(store.texts).forEach(([eid,html])=>{const el=document.querySelector(`[data-eid="${eid}"]`);if(el)el.innerHTML=html});
+  const textToggle=document.getElementById('epEditText');
+  let editing=false;
+  function setEditing(on){
+    editing=on;
+    document.body.classList.toggle('editing',on);
+    textToggle.classList.toggle('on',on);
+    editEls.forEach(el=>el.contentEditable=on?'true':'false');
+  }
+  textToggle.addEventListener('click',()=>{
+    setEditing(!editing);
+    if(!editing){editEls.forEach(el=>{store.texts[el.dataset.eid]=el.innerHTML})}
+  });
+  editEls.forEach(el=>el.addEventListener('input',()=>{store.texts[el.dataset.eid]=el.innerHTML}));
+
+  /* —— 开关 —— */
+  editToggle.addEventListener('click',()=>panel.classList.toggle('open'));
+  document.getElementById('epClose').addEventListener('click',()=>panel.classList.remove('open'));
+
+  /* —— 保存 / 重置 / 导出 —— */
+  document.getElementById('epSave').addEventListener('click',()=>{
+    localStorage.setItem(LS,JSON.stringify(store));
+    flash('已保存到本机，下次打开自动还原');
+  });
+  document.getElementById('epReset').addEventListener('click',()=>{
+    if(confirm('恢复默认配色与文字？已保存的修改会清除。')){localStorage.removeItem(LS);location.reload()}
+  });
+  document.getElementById('epExport').addEventListener('click',()=>{
+    if(editing){setEditing(false);editEls.forEach(el=>{store.texts[el.dataset.eid]=el.innerHTML})}
+    const clone=document.documentElement.cloneNode(true);
+    clone.querySelectorAll('#editPanel,#editToggle,#epToast').forEach(n=>n.remove());
+    clone.querySelectorAll('[contenteditable]').forEach(n=>n.removeAttribute('contenteditable'));
+    clone.querySelectorAll('[data-eid]').forEach(n=>n.removeAttribute('data-eid'));
+    const b=clone.querySelector('body');if(b)b.classList.remove('editing');
+    const html='<!DOCTYPE html>\n<html lang="zh-CN">'+clone.innerHTML+'\n</html>';
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+    a.download='index.html';a.click();URL.revokeObjectURL(a.href);
+    flash('已导出 index.html，放进同一个文件夹即可');
+  });
+
+  /* —— 轻提示 —— */
+  function flash(msg){
+    let t=document.getElementById('epToast');
+    if(!t){t=document.createElement('div');t.id='epToast';
+      t.style.cssText='position:fixed;left:50%;bottom:128px;transform:translateX(-50%);z-index:4000;background:rgba(58,45,36,.92);color:#F3E9D6;padding:12px 22px;border-radius:30px;font-size:14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);transition:opacity .4s;opacity:0';
+      document.body.appendChild(t);}
+    t.textContent=msg;t.style.opacity='1';
+    clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity='0',2200);
+  }
+
+  /* —— 小狗 kubi —— */
+  const dpDog=document.getElementById('dpDog'),dogProg=document.getElementById('dogProgress');
+  const kSize=document.getElementById('kubiSize'),kSpeed=document.getElementById('kubiSpeed'),kAlways=document.getElementById('kubiAlways'),kHide=document.getElementById('kubiHide');
+  function applyDog(){
+    document.documentElement.style.setProperty('--kubi-h',store.dog.h+'px');
+    const dur=(1.05-(store.dog.speedV/100)*0.75).toFixed(2);
+    document.documentElement.style.setProperty('--kubi-speed',dur+'s');
+    if(dpDog)dpDog.classList.toggle('always',!!store.dog.always);
+    if(dogProg)dogProg.style.display=store.dog.hidden?'none':'';
+    kSize.value=store.dog.h;kSpeed.value=store.dog.speedV;
+    kAlways.classList.toggle('on',!!store.dog.always);
+    kHide.classList.toggle('on',!!store.dog.hidden);
+  }
+  kSize.addEventListener('input',()=>{store.dog.h=+kSize.value;applyDog()});
+  kSpeed.addEventListener('input',()=>{store.dog.speedV=+kSpeed.value;applyDog()});
+  kAlways.addEventListener('click',()=>{store.dog.always=!store.dog.always;applyDog()});
+  kHide.addEventListener('click',()=>{store.dog.hidden=!store.dog.hidden;applyDog()});
+
+  applyColors();
+  applyDog();
+}
+
+/* ===== 点亮记忆 · 纪念卡仪式 ===== */
+(function(){
+  const wordsInput=document.getElementById('words');
+  if(!wordsInput)return;
+  const sel={when:null,miss:null};
+  const genBtn=document.getElementById('genBtn'),hintText=document.getElementById('hintText');
+  const cardWrap=document.getElementById('cardWrap'),ritualForm=document.getElementById('ritualForm'),bloom=document.getElementById('bloom');
+  document.querySelectorAll('#light .opts').forEach(group=>{
+    const key=group.dataset.q;
+    group.querySelectorAll('.opt').forEach(opt=>opt.addEventListener('click',()=>{
+      group.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed','false'));
+      opt.setAttribute('aria-pressed','true');sel[key]=opt.dataset.v;refreshHint();
+    }));
+  });
+  wordsInput.addEventListener('input',refreshHint);
+  function ready(){return sel.when&&sel.miss&&wordsInput.value.trim().length>0;}
+  function refreshHint(){
+    if(ready()){hintText.textContent='准备好了，点亮它吧。';return;}
+    const need=[];if(!sel.when)need.push('想起它的时刻');if(!sel.miss)need.push('最舍不得的');if(!wordsInput.value.trim())need.push('一句话');
+    hintText.textContent='还差：'+need.join('、');
+  }
+  const WHEN={night:'夜深了，你又想起它。',home:'推开门的那一刻，你又想起它。',photo:'照片里的它，从没真正走远。',place:'那条熟悉的路上，还留着它的脚步。'};
+  const MISS={voice:'它的声音，你还记得清清楚楚；',sleep:'它睡着的样子，是你心里最软的地方；',greet:'它迎接你的那一刻，永远停在那里；',habit:'那些一起生活的小习惯，早成了你的一部分；'};
+  function resp(){return WHEN[sel.when]+'\n'+MISS[sel.miss]+'\n把这份想念，交给一盏温柔的光，慢慢安放。';}
+  genBtn.addEventListener('click',()=>{
+    if(!ready()){refreshHint();wordsInput.focus();return;}
+    document.getElementById('mcResp').textContent=resp();
+    document.getElementById('mcUser').textContent='你对它说：“'+wordsInput.value.trim()+'”';
+    ritualForm.style.display='none';cardWrap.classList.add('show');
+    bloom.classList.add('on');setTimeout(()=>bloom.classList.remove('on'),1800);
+    cardWrap.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  document.getElementById('resetBtn').addEventListener('click',()=>{
+    cardWrap.classList.remove('show');ritualForm.style.display='';
+    sel.when=sel.miss=null;wordsInput.value='';
+    document.querySelectorAll('#light .opt').forEach(o=>o.setAttribute('aria-pressed','false'));
+    refreshHint();ritualForm.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  document.getElementById('dlBtn').addEventListener('click',()=>{
+    const W=760,H=1040,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#FBF8F1');g.addColorStop(1,'#F1E4CC');x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.strokeStyle='rgba(201,154,78,.6)';x.lineWidth=2;x.strokeRect(34,34,W-68,H-68);
+    x.strokeStyle='rgba(201,154,78,.3)';x.strokeRect(46,46,W-92,H-92);
+    x.textAlign='center';
+    x.fillStyle='#A9772E';x.font='600 34px "Songti SC",serif';x.fillText('宠念记',W/2,140);
+    x.fillStyle='#94836E';x.font='15px sans-serif';x.fillText('C H O N G   N I A N   J I',W/2,168);
+    x.strokeStyle='rgba(201,154,78,.5)';x.lineWidth=1;x.beginPath();x.moveTo(W/2-40,200);x.lineTo(W/2+40,200);x.stroke();
+    x.fillStyle='#3A2D24';x.font='27px "Songti SC",serif';let y=288;
+    resp().split('\n').forEach(line=>{y=wrapTxt(x,line,W/2,y,W-200,46);y+=16;});
+    y+=18;x.fillStyle='#6E5C4E';x.font='italic 22px "Songti SC",serif';
+    y=wrapTxt(x,'你对它说：“'+wordsInput.value.trim()+'”',W/2,y,W-200,40);
+    paw(x,W/2,H-252,'#C99A4E');
+    x.fillStyle='#A9772E';x.font='600 26px "Songti SC",serif';x.fillText('有些陪伴，不会熄灭',W/2,H-150);
+    x.fillStyle='#94836E';x.font='13px sans-serif';x.fillText('宠念记 · 点亮一段记忆',W/2,H-110);
+    const a=document.createElement('a');a.download='宠念记-纪念卡.png';a.href=c.toDataURL('image/png');a.click();
+  });
+  function wrapTxt(ctx,text,cx,y,maxW,lh){let line='',yy=y;for(const ch of text){if(ctx.measureText(line+ch).width>maxW&&line){ctx.fillText(line,cx,yy);line=ch;yy+=lh;}else line+=ch;}ctx.fillText(line,cx,yy);return yy+lh;}
+  function paw(ctx,cx,cy,col){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(cx,cy+10,20,15,0,0,7);ctx.fill();[[-22,-6,7,10],[-8,-16,7,10],[8,-16,7,10],[22,-6,7,10]].forEach(p=>{ctx.beginPath();ctx.ellipse(cx+p[0],cy+p[1],p[2],p[3],0,0,7);ctx.fill();});}
+})();
+
+/* ===== 沉浸式点灯仪式 ===== */
+(function(){
+  const intro=document.getElementById('ritualIntro');
+  if(!intro)return;
+  const btn=document.getElementById('lightCandleBtn');
+  const reopen=document.getElementById('reopenRitual');
+  let leaving=false;
+  function lock(){document.body.style.overflow='hidden';}
+  function unlock(){document.body.style.overflow='';}
+  function show(){
+    leaving=false;
+    intro.removeAttribute('hidden');
+    intro.classList.remove('is-lit','is-leaving');
+    void intro.offsetWidth;            // 重排，重启动画
+    lock();
+  }
+  function hide(){
+    intro.classList.add('is-leaving');
+    unlock();
+    setTimeout(()=>{intro.setAttribute('hidden','');},1300);
+  }
+  function light(){
+    if(leaving)return;leaving=true;
+    intro.classList.add('is-lit');     // 触发烛光/香气/爪印/文案
+    try{sessionStorage.setItem('ritualSeen_v3','true');}catch(e){}
+    setTimeout(hide,3400);             // 文案浮现停留后淡出
+  }
+  if(btn)btn.addEventListener('click',light);
+  // 首访才自动出现
+  let seen=false;try{seen=sessionStorage.getItem('ritualSeen_v3')==='true';}catch(e){}
+  if(seen){intro.classList.add('is-leaving');intro.setAttribute('hidden','');}
+  else{show();}
+  if(reopen)reopen.addEventListener('click',()=>{show();});
+})();
+
+/* ===== 拾起回忆 ===== */
+(function(){
+  const scene=document.getElementById('pkScene');if(!scene)return;
+  const mem=document.getElementById('pkMemory'),cnt=document.getElementById('pkCount'),next=document.getElementById('pkNext');
+  const hots=[...scene.querySelectorAll('.hot')];const total=hots.length;let got=0;
+  hots.forEach(h=>h.addEventListener('click',()=>{
+    if(!h.classList.contains('got')){h.classList.add('got');got++;cnt.textContent='已拾起 '+got+' / '+total+' 段回忆';}
+    mem.classList.remove('show');
+    setTimeout(()=>{mem.textContent='“'+h.dataset.m+'”';mem.classList.add('show');},140);
+    if(got>=3)next.classList.add('show');
+  }));
+})();
+</script>
+</body>
+</html>
